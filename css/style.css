@@ -582,7 +582,8 @@ button {
   gap: 32px;
 }
 .contact .display {
-  font-size: var(--display-size);
+  /* font-size: var(--display-size); */
+  font-size: clamp(32px, 4vw, 56px);
 }
 
 .contact .eyebrow {
@@ -951,4 +952,116 @@ html[lang="ko"] .eyebrow {
 }
 .director-group + .director-group {
   margin-top: 20px; /* 경력 / 학력 / 어학 사이 빈 줄 */
+}
+
+
+/* ---------- 상세: 여러 열 + 대표 이미지 + 접기·펼치기 (data.js의 columns 옵션) ---------- */
+.gallery-cover {
+  width: min(1222px, calc(100% - 10vw));
+  margin: 0 auto calc(var(--base, 16px) * 1.375);
+}
+.gallery-cover img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.gallery-2.cols-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.is-figma .gallery-2[style*="--col-gap"] .col {
+  gap: var(--col-gap); /* 열 안 이미지 간격 (colGap) */
+}
+.col-label {
+  margin: 0 0 12px;
+  font-family: "Montserrat", var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+.col-tabs {
+  display: none;
+}
+/* 접힌 상태: 화면 1.6개 높이까지만 보이고 아래는 흐리게 */
+.gallery-2.is-collapsed {
+  max-height: 160vh;
+  overflow: hidden;
+  position: relative;
+}
+.gallery-2.is-collapsed::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 30vh;
+  background: linear-gradient(to bottom, transparent, var(--bg));
+  pointer-events: none;
+}
+.gallery-more-wrap {
+  display: flex;
+  justify-content: center;
+  margin: 28px 0 8px;
+}
+.gallery-more {
+  padding: 12px 28px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-family: "Montserrat", var(--font-body);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--fg);
+}
+.gallery-more:hover {
+  background: var(--fg);
+  color: var(--bg);
+}
+@media (min-width: 861px) {
+  .is-figma .gallery-cover {
+    width: min(calc(var(--base) * 76.375), calc(100% - 10vw));
+  }
+}
+/* 모바일: 3열 대신 탭으로 한 제품씩 */
+@media (max-width: 860px) {
+  .gallery-cover {
+    width: 100%;
+  }
+  .gallery-2.cols-3 {
+    grid-template-columns: 1fr;
+  }
+  .gallery-2.has-tabs .col {
+    display: none;
+  }
+  .gallery-2.has-tabs .col.is-active {
+    display: flex;
+  }
+  .gallery-2.has-tabs .col-label {
+    display: none;
+  }
+  .col-tabs {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 16px;
+    overflow-x: auto;
+  }
+  .col-tabs button {
+    flex: 0 0 auto;
+    padding: 8px 14px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    font-size: 0.8125rem;
+    color: var(--muted);
+  }
+  .col-tabs button[aria-selected="true"] {
+    background: var(--fg);
+    color: var(--bg);
+    border-color: var(--fg);
+  }
+}
+
+/* 이미지 위 영상 겹치기 (data.js columns 안의 { src, video, size, box }) */
+.gallery figure.has-overlay {
+  position: relative;
+}
+.gallery figure.has-overlay video.overlay {
+  position: absolute;
+  object-fit: cover;
+  animation: none;
 }

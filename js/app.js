@@ -67,7 +67,7 @@
     ? curation.projects
         .map((s) => PROJECTS.find((p) => p.slug === s))
         .filter(Boolean)
-    : PROJECTS;
+    : PROJECTS.filter((p) => !p.hidden); // hidden: true 프로젝트는 목록에서 제외
 
   const t = (k) => L[lang][k];
   const tx = (o) => (o && typeof o === "object" ? (o[lang] ?? o.ko) : o) || "";
@@ -212,7 +212,14 @@
   // 상세 이미지: 기본 1열(가로폭 가득) / layout: "2" 이면 2열(좌우 번갈아 쌓기)
   function galleryHTML(p) {
     const media = (f, n) =>
-      `<figure>${isVideo(f) ? `<video src="${img(p, f)}" muted autoplay loop playsinline preload="metadata" aria-label="${esc(tx(p.title))} ${n + 1}"></video>` : `<img src="${img(p, f)}" alt="${esc(tx(p.title))} ${n + 1}" loading="${n < 3 ? "eager" : "lazy"}">`}</figure>`;
+      f && typeof f === "object" ? overlayMedia(f, n) : `<figure>${isVideo(f) ? `<video src="${img(p, f)}" muted autoplay loop playsinline preload="metadata" aria-label="${esc(tx(p.title))} ${n + 1}"></video>` : `<img src="${img(p, f)}" alt="${esc(tx(p.title))} ${n + 1}" loading="${n < 3 ? "eager" : "lazy"}">`}</figure>`;
+    // 이미지 위 일부 영역에 영상 겹치기: { src, video, size: [이미지 폭, 높이], box: [x, y, 폭, 높이] } (px)
+    function overlayMedia(f, n) {
+      const [W, H] = f.size;
+      const [x, y, w, h] = f.box;
+      const pc = (a, b) => `${((a / b) * 100).toFixed(3)}%`;
+      return `<figure class="has-overlay"><img src="${img(p, f.src)}" alt="${esc(tx(p.title))} ${n + 1}" loading="lazy"><video class="overlay" src="${img(p, f.video)}" muted autoplay loop playsinline preload="metadata" aria-hidden="true" style="left:${pc(x, W)};top:${pc(y, H)};width:${pc(w, W)};height:${pc(h, H)}"></video></figure>`;
+    }
     // rows: 피그마처럼 행(row) 단위로 배치 (data.js 상단 설명 참고)
     if (p.rows) {
       let n = 0;
@@ -237,9 +244,22 @@
         .join("")}</div>`;
     }
     // columns: [[왼쪽 열 이미지], [오른쪽 열 이미지]] 로 열마다 직접 지정
+    // 추가 옵션: cover(열 위 대표 이미지), colLabels(열 이름 — 모바일에서는 탭), colGap(열 안 이미지 간격 px), collapse(true면 접기·펼치기)
     if (p.columns) {
       let n = 0;
-      return `<div class="gallery gallery-2">${p.columns.map((col) => `<div class="col">${col.map((f) => media(f, n++)).join("")}</div>`).join("")}</div>`;
+      const k = p.columns.length;
+      const labels = p.colLabels ? p.colLabels.map((l) => tx(l)) : null;
+      const cover = p.cover ? `<figure class="gallery-cover"><img src="${img(p, p.cover)}" alt="${esc(tx(p.title))}" loading="eager"></figure>` : "";
+      const tabs = labels
+        ? `<div class="col-tabs" role="tablist">${labels.map((l, i) => `<button type="button" role="tab" data-col="${i}" aria-selected="${i === 0}">${esc(l)}</button>`).join("")}</div>`
+        : "";
+      const cls = ["gallery", "gallery-2", `cols-${k}`, labels ? "has-tabs" : "", p.collapse ? "is-collapsed" : ""].filter(Boolean).join(" ");
+      const gap = p.colGap != null ? ` style="--col-gap:${p.colGap}px"` : "";
+      const cols = p.columns
+        .map((col, i) => `<div class="col${i === 0 ? " is-active" : ""}">${labels ? `<p class="col-label">${esc(labels[i])}</p>` : ""}${col.map((f) => media(f, n++)).join("")}</div>`)
+        .join("");
+      const more = p.collapse ? `<div class="gallery-more-wrap"><button type="button" class="gallery-more" aria-expanded="false">${lang === "en" ? "View full pages" : "전체 보기"}</button></div>` : "";
+      return `${cover}${tabs}<div class="${cls}"${gap}>${cols}</div>${more}`;
     }
     if (p.layout === "2") {
       const cols = [[], []];
@@ -294,7 +314,7 @@
     const fact = (label, value) =>
       `<div><dt class="eyebrow">${label}</dt><dd>${esc(value || "—")}</dd></div>`;
     return `<dl class="facts">
-      ${fact(t("client"), tx(p.client))}
+      ${fact(p.clientLabel || t("client"), tx(p.client))}
       ${fact(t("year"), p.year)}
       ${fact(t("role"), p.role)}
       <div><dt class="eyebrow">Work Scope</dt><dd><ul class="facts-scope">${
@@ -327,6 +347,28 @@
           <a href="#p-${next.slug}"><span class="eyebrow">${t("next")}</span><strong>${esc(tx(next.title))}</strong></a>
         </nav>
       </section>`;
+    bindGallery();
+  }
+
+  // 열 탭(모바일) · 전체 보기 버튼
+  function bindGallery() {
+    const g = app.querySelector(".gallery-2.has-tabs, .gallery-2.is-collapsed");
+    if (!g) return;
+    app.querySelectorAll(".col-tabs button").forEach((b) =>
+      b.addEventListener("click", () => {
+        const i = Number(b.dataset.col);
+        app.querySelectorAll(".col-tabs button").forEach((x, j) => x.setAttribute("aria-selected", String(j === i)));
+        g.querySelectorAll(".col").forEach((c, j) => c.classList.toggle("is-active", j === i));
+      }),
+    );
+    const more = app.querySelector(".gallery-more");
+    if (more)
+      more.addEventListener("click", () => {
+        const open = g.classList.toggle("is-collapsed") === false;
+        more.setAttribute("aria-expanded", String(open));
+        more.textContent = open ? (lang === "en" ? "Fold" : "접기") : lang === "en" ? "View full pages" : "전체 보기";
+        if (!open) g.scrollIntoView({ block: "start" });
+      });
   }
 
   /* ---------- About ---------- */

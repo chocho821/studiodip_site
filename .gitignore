@@ -1,1 +1,7 @@
 .DS_Store
+# 상세페이지 원본(대용량) — 사이트에는 web/ 폴더의 축소본만 사용
+images/healthyjelly/*.jpg
+images/healthyjelly/*.mp4
+images/snack/chocola_snack*.jpg
+images/kamakura/thmb2.png
+images/aearo/thmb.jpg

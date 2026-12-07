@@ -1,0 +1,439 @@
+/* =========================================================
+   화면 그리기 — 보통은 수정할 필요 없습니다. 내용은 data.js에서 바꿉니다.
+   주소 구조: #work(목록) · #p-프로젝트slug(상세) · #about · #contact
+   ========================================================= */
+(function () {
+  const app = document.getElementById("app");
+  const L = {
+    ko: {
+      work: "Work",
+      about: "About",
+      contact: "Contact",
+      projects: " Projects",
+      client: "Client",
+      year: "Year",
+      role: "Role",
+      category: "Field",
+      prev: "Previous",
+      next: "Next",
+      back: "Back to list",
+      caps: "Capabilities",
+      exp: "Experience",
+      selected: "Projects",
+      director: "Brand Director",
+      edu: "Education",
+      lang: "Languages",
+      copy: "Copy",
+      copied: "Copied",
+      contactLead: "_.",
+      empty: "No projects in this field yet.",
+    },
+    en: {
+      work: "Work",
+      about: "About",
+      contact: "Contact",
+      projects: " projects",
+      client: "Client",
+      year: "Year",
+      role: "Role",
+      category: "Field",
+      prev: "Previous",
+      next: "Next",
+      back: "Back to list",
+      caps: "Capabilities",
+      exp: "Experience",
+      selected: "Projects",
+      director: "Brand Director",
+      edu: "Education",
+      lang: "Languages",
+      copy: "Copy",
+      copied: "Copied",
+      contactLead: "_",
+      empty: "No projects in this field yet.",
+    },
+  };
+
+  /* ---------- 상태 ---------- */
+  let lang = "ko";
+  try {
+    lang = localStorage.getItem("lang") || "ko";
+  } catch (e) {}
+  let filter = "all";
+  let timers = [];
+
+  const params = new URLSearchParams(location.search);
+  const curation = CURATIONS[params.get("v")] || null;
+  const visible = curation
+    ? curation.projects
+        .map((s) => PROJECTS.find((p) => p.slug === s))
+        .filter(Boolean)
+    : PROJECTS;
+
+  const t = (k) => L[lang][k];
+  const tx = (o) => (o && typeof o === "object" ? (o[lang] ?? o.ko) : o) || "";
+  const img = (p, f) => `images/${p.slug}/${f}`;
+  const isVideo = (f) => /\.(mp4|webm|mov)$/i.test(f);
+  const catName = (id) => tx(CATEGORIES.find((c) => c.id === id));
+  const esc = (s) =>
+    String(s).replace(
+      /[&<>"]/g,
+      (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c],
+    );
+
+  /* ---------- 헤더 ---------- */
+  function renderChrome(route) {
+    document.documentElement.lang = lang;
+    document.querySelector(".logo").textContent = tx(SITE.name);
+    document.querySelectorAll(".nav a").forEach((a) => {
+      const r = a.dataset.route;
+      a.textContent = t(r);
+      const on = r === route || (r === "work" && route === "project");
+      on
+        ? a.setAttribute("aria-current", "page")
+        : a.removeAttribute("aria-current");
+    });
+    document
+      .querySelectorAll(".lang button")
+      .forEach((b) =>
+        b.setAttribute("aria-pressed", String(b.dataset.lang === lang)),
+      );
+    document.querySelector(".foot-name").textContent =
+      `© ${new Date().getFullYear()} ${tx(SITE.name)}`;
+  }
+
+  /* ---------- 목록 ---------- */
+  function inCat(p, id) {
+    if (id === "all") return true;
+    if (id === "highlights") return !!p.highlight;
+    return p.category === id;
+  }
+
+  function renderWork() {
+    const list = visible.filter((p) => inCat(p, filter));
+    const cats = CATEGORIES.filter((c) => visible.some((p) => inCat(p, c.id)));
+    const current = CATEGORIES.find((c) => c.id === filter) || CATEGORIES[0];
+    app.innerHTML = `
+      <section class="wrap">
+        <div class="work-head">
+          <h1 class="display">Work<br>Archive</h1>
+          <div class="count">${list.length}${t("projects")}</div>
+        </div>
+        ${curation ? `<p class="curation-note">${esc(tx(curation.intro))}</p>` : ""}
+        <div class="dropdown">
+          <button type="button" class="dropdown-toggle" id="cat-toggle" aria-expanded="false" aria-controls="cat-menu">
+            <span>${esc(tx(current))}</span><span class="chev" aria-hidden="true"></span>
+          </button>
+          <ul class="dropdown-menu" id="cat-menu" hidden>
+            ${cats.map((c) => `<li><button type="button" data-cat="${c.id}" aria-current="${c.id === filter}">${esc(tx(c))}</button></li>`).join("")}
+          </ul>
+        </div>
+        <div class="grid">
+          ${list.length ? list.map(cardHTML).join("") : `<p class="eyebrow">${t("empty")}</p>`}
+        </div>
+      </section>`;
+    const toggle = document.getElementById("cat-toggle");
+    const menu = document.getElementById("cat-menu");
+    toggle.addEventListener("click", () => {
+      menu.hidden = !menu.hidden;
+      toggle.setAttribute("aria-expanded", String(!menu.hidden));
+    });
+    menu.querySelectorAll("button").forEach((b) =>
+      b.addEventListener("click", () => {
+        filter = b.dataset.cat;
+        renderWork();
+      }),
+    );
+    startThumbs();
+  }
+
+  function cardHTML(p) {
+    // 썸네일은 thumbs의 첫 장으로 고정
+    const thumbs = (
+      p.thumbs && p.thumbs.length ? p.thumbs : p.images
+    )
+      .filter((f) => !isVideo(f))
+      .slice(0, 1);
+    const media = p.video
+      ? `<video src="${p.video}" muted autoplay loop playsinline preload="metadata"></video>`
+      : thumbs
+          .map(
+            (f, i) =>
+              `<img src="${img(p, f)}" alt="" loading="lazy" class="${i === 0 ? "on" : ""}">`,
+          )
+          .join("");
+    const ix =
+      !p.video && thumbs.length > 1
+        ? `<div class="ix">${thumbs.map((_, i) => `<i class="${i === 0 ? "on" : ""}"></i>`).join("")}</div>`
+        : "";
+    return `
+      <a class="card" href="#p-${p.slug}">
+        <div class="thumb" role="img" aria-label="${esc(tx(p.title))}">${media}${ix}</div>
+        <h2 class="card-title">${esc(tx(p.title))}</h2>
+        <div class="card-meta"><span>${esc(tx(p.client))}</span></div>
+
+        </a>`;
+  }
+
+  /* 썸네일 모션: 카드마다 시차를 두고 이미지를 교차 */
+  function startThumbs() {
+    stopThumbs();
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    app.querySelectorAll(".thumb").forEach((el, n) => {
+      const imgs = el.querySelectorAll("img");
+      const bars = el.querySelectorAll(".ix i");
+      if (imgs.length < 2) return;
+      let i = 0;
+      const step = () => {
+        imgs[i].classList.remove("on");
+        bars[i] && bars[i].classList.remove("on");
+        i = (i + 1) % imgs.length;
+        imgs[i].classList.add("on");
+        bars[i] && bars[i].classList.add("on");
+      };
+      const start = setTimeout(
+        () => {
+          step();
+          timers.push(setInterval(step, 3600));
+        },
+        1400 + (n % 4) * 700 + Math.floor(n / 4) * 350,
+      );
+      timers.push(start);
+    });
+  }
+  function stopThumbs() {
+    timers.forEach((id) => {
+      clearTimeout(id);
+      clearInterval(id);
+    });
+    timers = [];
+  }
+
+  /* ---------- 상세 ---------- */
+  // 상세 이미지: 기본 1열(가로폭 가득) / layout: "2" 이면 2열(좌우 번갈아 쌓기)
+  function galleryHTML(p) {
+    const media = (f, n) =>
+      `<figure>${isVideo(f) ? `<video src="${img(p, f)}" muted autoplay loop playsinline preload="metadata" aria-label="${esc(tx(p.title))} ${n + 1}"></video>` : `<img src="${img(p, f)}" alt="${esc(tx(p.title))} ${n + 1}" loading="${n < 3 ? "eager" : "lazy"}">`}</figure>`;
+    // rows: 피그마처럼 행(row) 단위로 배치 (data.js 상단 설명 참고)
+    if (p.rows) {
+      let n = 0;
+      const rowGap = p.rowGap != null ? `--row-gap:${p.rowGap}px;` : "";
+      return `<div class="gallery gallery-rows" style="${rowGap}">${p.rows
+        .map((r) => {
+          const row = typeof r === "string" ? { cols: [r] } : r;
+          const files = row.stack || row.cols || [];
+          const style = [
+            row.bg ? `background:${row.bg};` : "",
+            row.inset ? `--inset:${row.inset === true ? 6.25 : row.inset}%;` : "",
+            row.pad ? `--pad:${row.pad}%;` : "",
+          ].join("");
+          const cls = [
+            "row",
+            row.stack ? "is-stack" : `cols-${files.length}`,
+            row.inset ? "is-inset" : "",
+            row.pad ? "is-pad" : "",
+          ].filter(Boolean).join(" ");
+          return `<div class="${cls}" style="${style}">${files.map((f) => media(f, n++)).join("")}</div>`;
+        })
+        .join("")}</div>`;
+    }
+    // columns: [[왼쪽 열 이미지], [오른쪽 열 이미지]] 로 열마다 직접 지정
+    if (p.columns) {
+      let n = 0;
+      return `<div class="gallery gallery-2">${p.columns.map((col) => `<div class="col">${col.map((f) => media(f, n++)).join("")}</div>`).join("")}</div>`;
+    }
+    if (p.layout === "2") {
+      const cols = [[], []];
+      p.images.forEach((f, n) => cols[n % 2].push(media(f, n)));
+      return `<div class="gallery gallery-2"><div class="col">${cols[0].join("")}</div><div class="col">${cols[1].join("")}</div></div>`;
+    }
+    return `<div class="gallery">${p.images.map(media).join("")}</div>`;
+  }
+
+  // 제목: 배열이면 한 줄씩, **텍스트**는 볼드 / 나머지는 레귤러 (** 없으면 전체 볼드)
+  function nameHTML(value) {
+    const lines = Array.isArray(value) ? value : String(tx(value) || "").split("\n");
+    const joined = lines.join("\n");
+    const bold = (l) => esc(l).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>");
+    return joined.includes("**")
+      ? lines.map(bold).join("<br>")
+      : `<b>${lines.map((l) => esc(l)).join("<br>")}</b>`;
+  }
+
+  // 프로젝트 소개: 왼쪽 제목 / 오른쪽 한·영 설명
+  function introHTML(p) {
+    const content = p.intro || {
+      kicker: p.role,
+      name: p.title,
+      body: p.summary,
+    };
+    const paras = (value) => {
+      const texts = Array.isArray(value) ? value : [tx(value)];
+      return texts
+        .filter(Boolean)
+        .map((t) => `<p>${esc(t)}</p>`)
+        .join("");
+    };
+    const bodyKo = paras(content.body?.ko);
+    const bodyEn = paras(content.body?.en);
+    return `
+        <div class="intro-split">
+          <div class="intro-title">
+            ${content.kicker ? `<p class="intro-kicker">${esc(tx(content.kicker))}</p>` : ""}
+            <h1 class="intro-name">${nameHTML(content.name)}</h1>
+          </div>
+          ${bodyKo || bodyEn ? `<div class="intro-body">
+            ${bodyKo ? `<div class="intro-ko" lang="ko">${bodyKo}</div>` : ""}
+            ${bodyEn ? `<div class="intro-en" lang="en">${bodyEn}</div>` : ""}
+          </div>` : ""}
+        </div>`;
+  }
+
+  function projectFactsHTML(p) {
+    const scope = tx(p.scope);
+    const scopeItems = Array.isArray(scope) ? scope : [];
+    const fact = (label, value) =>
+      `<div><dt class="eyebrow">${label}</dt><dd>${esc(value || "—")}</dd></div>`;
+    return `<dl class="facts">
+      ${fact(t("client"), tx(p.client))}
+      ${fact(t("year"), p.year)}
+      ${fact(t("role"), p.role)}
+      <div><dt class="eyebrow">Work Scope</dt><dd><ul class="facts-scope">${
+        scopeItems.length
+          ? scopeItems.map((item) => `<li>${esc(item)}</li>`).join("")
+          : "<li>—</li>"
+      }</ul></dd></div>
+    </dl>`;
+  }
+
+  function renderProject(slug) {
+    const idx = visible.findIndex((p) => p.slug === slug);
+    const p = visible[idx] || PROJECTS.find((x) => x.slug === slug);
+    if (!p) return renderWork();
+    const list = visible.includes(p) ? visible : PROJECTS;
+    const i = list.indexOf(p);
+    const prev = list[(i - 1 + list.length) % list.length];
+    const next = list[(i + 1) % list.length];
+    app.innerHTML = `
+      <section class="wrap is-figma">
+        <div class="detail-bar">
+          <a class="back" href="#work" aria-label="${t("back")}">←</a>
+          <span class="eyebrow">${t("work")} / ${esc(catName(p.category))}</span>
+        </div>
+        ${introHTML(p)}
+        ${projectFactsHTML(p)}
+        ${galleryHTML(p)}
+        <nav class="pager">
+          <a href="#p-${prev.slug}"><span class="eyebrow">${t("prev")}</span><strong>${esc(tx(prev.title))}</strong></a>
+          <a href="#p-${next.slug}"><span class="eyebrow">${t("next")}</span><strong>${esc(tx(next.title))}</strong></a>
+        </nav>
+      </section>`;
+  }
+
+  /* ---------- About ---------- */
+  function renderAbout() {
+    const rows = (arr, key) =>
+      `<ul class="rows">${arr.map((r) => `<li><span class="when">${esc(r[key] || "")}</span><span>${esc(tx(r))}</span></li>`).join("")}</ul>`;
+    app.innerHTML = `
+      <section class="wrap">
+        <div class="about-hero">
+          <!-- 이름·직함(SITE.title)·업무범위(SITE.scope) 줄은 제거 — 가치관 문구만 표시 -->
+          ${SITE.motto ? `<h1 class="display motto">${esc(tx(SITE.motto))}</h1>` : ""}
+          <p class="intro">${esc(tx(SITE.intro))}</p>
+        </div>
+        ${PROFILE.director ? `<div class="section"><h2 class="eyebrow">${t("director")}</h2>
+          <div class="director">
+            <p class="director-name">${esc(tx(PROFILE.director.name)).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>")}</p>
+            ${PROFILE.director.groups.map((g) => `<ul class="director-group">${(tx(g) || []).map((line) => `<li>${esc(line)}</li>`).join("")}</ul>`).join("")}
+          </div>
+        </div>` : ""}
+        <div class="section"><h2 class="eyebrow">${t("caps")}</h2>
+          <div class="caps">${PROFILE.capabilities.map((c) => `<div><h3>${esc(tx(c.title))}</h3><p>${esc(tx(c.body))}</p></div>`).join("")}</div>
+        </div>
+        <div class="section"><h2 class="eyebrow">${t("selected")}</h2>${rows(PROFILE.projects, "year")}</div>
+        <!-- Experience·Education·Languages는 Brand Director로 통합 (data.js의 원래 데이터는 남겨 둠) -->
+      </section>`;
+  }
+
+  /* ---------- Contact ---------- */
+  function renderContact() {
+    app.innerHTML = `
+      <section class="wrap contact">
+        <h1 class="display">Contact</h1>
+        <p class="eyebrow">${t("contactLead")}</p>
+        <div class="mail-row">
+          <span class="mail" id="mail">${esc(SITE.email)}</span>
+          <button type="button" class="copy" id="copy-mail">${t("copy")}</button>
+        </div>
+        <div class="links">${SITE.links.map((l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`).join("")}</div>
+      </section>`;
+    const btn = document.getElementById("copy-mail");
+    btn.addEventListener("click", () => {
+      const done = () => {
+        btn.textContent = t("copied");
+        setTimeout(() => (btn.textContent = t("copy")), 1600);
+      };
+      const fallback = () => {
+        const r = document.createRange();
+        r.selectNodeContents(document.getElementById("mail"));
+        const s = getSelection();
+        s.removeAllRanges();
+        s.addRange(r);
+      };
+      try {
+        navigator.clipboard.writeText(SITE.email).then(done, fallback);
+      } catch (e) {
+        fallback();
+      }
+    });
+  }
+
+  /* ---------- 라우터 ---------- */
+  function route() {
+    stopThumbs();
+    const h = location.hash.replace(/^#/, "");
+    let r = "work";
+    if (h === "about") {
+      r = "about";
+      renderAbout();
+    } else if (h === "contact") {
+      r = "contact";
+      renderContact();
+    } else if (h.startsWith("p-")) {
+      r = "project";
+      renderProject(h.slice(2));
+    } else {
+      renderWork();
+    }
+    renderChrome(r);
+    window.scrollTo(0, 0);
+  }
+
+  document.querySelectorAll(".lang button").forEach((b) =>
+    b.addEventListener("click", () => {
+      lang = b.dataset.lang;
+      try {
+        localStorage.setItem("lang", lang);
+      } catch (e) {}
+      const y = window.scrollY;
+      route();
+      window.scrollTo(0, y);
+    }),
+  );
+  // 드롭다운 바깥을 누르거나 Esc를 누르면 닫기
+  function closeMenu() {
+    const menu = document.getElementById("cat-menu");
+    const toggle = document.getElementById("cat-toggle");
+    if (menu && !menu.hidden) {
+      menu.hidden = true;
+      toggle.setAttribute("aria-expanded", "false");
+    }
+  }
+  document.addEventListener("click", (e) => {
+    if (!e.target.closest(".dropdown")) closeMenu();
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") closeMenu();
+  });
+  window.addEventListener("hashchange", route);
+  route();
+})();

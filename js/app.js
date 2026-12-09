@@ -51,6 +51,35 @@
       contactLead: "_",
       empty: "No projects in this field yet.",
     },
+    ja: {
+      work: "Work",
+      about: "About",
+      contact: "Contact",
+      projects: " projects",
+      client: "Client",
+      year: "Year",
+      role: "Role",
+      category: "Field",
+      prev: "Previous",
+      next: "Next",
+      back: "一覧に戻る",
+      caps: "Capabilities",
+      exp: "Experience",
+      selected: "Projects",
+      director: "Brand Director",
+      edu: "Education",
+      lang: "Languages",
+      copy: "コピー",
+      copied: "コピーしました",
+      contactLead: "_",
+      empty: "この分野のプロジェクトはまだありません。",
+    },
+  };
+  // 펼치기 버튼 문구
+  const MORE = {
+    ko: ["전체 보기", "접기"],
+    en: ["View full pages", "Fold"],
+    ja: ["全ページを見る", "閉じる"],
   };
 
   /* ---------- 상태 ---------- */
@@ -58,6 +87,10 @@
   try {
     lang = localStorage.getItem("lang") || "ko";
   } catch (e) {}
+  // 주소에 ?lang=ja / en / ko 가 있으면 우선 적용
+  const qLang = new URLSearchParams(location.search).get("lang");
+  if (qLang && L[qLang]) lang = qLang;
+  if (!L[lang]) lang = "ko";
   let filter = "all";
   let timers = [];
 
@@ -70,7 +103,7 @@
     : PROJECTS.filter((p) => !p.hidden); // hidden: true 프로젝트는 목록에서 제외
 
   const t = (k) => L[lang][k];
-  const tx = (o) => (o && typeof o === "object" ? (o[lang] ?? o.ko) : o) || "";
+  const tx = (o) => (o && typeof o === "object" ? (o[lang] ?? (lang === "ja" ? o.en : undefined) ?? o.ko) : o) || "";
   const img = (p, f) => `images/${p.slug}/${f}`;
   const isVideo = (f) => /\.(mp4|webm|mov)$/i.test(f);
   const catName = (id) => tx(CATEGORIES.find((c) => c.id === id));
@@ -227,17 +260,36 @@
       return `<div class="gallery gallery-rows" style="${rowGap}">${p.rows
         .map((r) => {
           const row = typeof r === "string" ? { cols: [r] } : r;
+          const space = row.space ? `margin-top:calc(var(--base, 16px) * ${row.space / 16});` : "";
+          // 글 행: { text: { title, roles: [..], body: {ko,en} } } — 제목 왼쪽 / 역할·설명 오른쪽, 위에 구분선
+          if (row.text) {
+            const tt = row.text;
+            const lines = (v) => (Array.isArray(tx(v)) ? tx(v) : [tx(v)]).filter(Boolean).map(esc).join("<br>");
+            const tInset = row.inset ? `--inset:${row.inset === true ? 6.25 : row.inset}%;` : "";
+            return `<div class="row row-text${row.inset ? " is-inset" : ""}" style="${space}${tInset}">
+              <h3 class="row-text-title">${esc(tx(tt.title))}</h3>
+              <div class="row-text-body">
+                ${tt.roles ? `<p class="row-text-roles">${tt.roles.map(esc).join("<br>")}</p>` : ""}
+                ${tt.body ? `<p lang="${lang}">${lines(tt.body)}</p>` : ""}
+              </div>
+            </div>`;
+          }
           const files = row.stack || row.cols || [];
           const style = [
             row.bg ? `background:${row.bg};` : "",
             row.inset ? `--inset:${row.inset === true ? 6.25 : row.inset}%;` : "",
             row.pad ? `--pad:${row.pad}%;` : "",
+            row.ratio ? `--ratio:${row.ratio};` : "",
+            row.fr ? `grid-template-columns:${row.fr.map((f) => `minmax(0,${f}fr)`).join(" ")};` : "",
+            space,
           ].join("");
           const cls = [
             "row",
             row.stack ? "is-stack" : `cols-${files.length}`,
             row.inset ? "is-inset" : "",
             row.pad ? "is-pad" : "",
+            row.ratio ? "is-ratio" : "",
+            row.fr ? "is-fr" : "",
           ].filter(Boolean).join(" ");
           return `<div class="${cls}" style="${style}">${files.map((f) => media(f, n++)).join("")}</div>`;
         })
@@ -258,7 +310,7 @@
       const cols = p.columns
         .map((col, i) => `<div class="col${i === 0 ? " is-active" : ""}">${labels ? `<p class="col-label">${esc(labels[i])}</p>` : ""}${col.map((f) => media(f, n++)).join("")}</div>`)
         .join("");
-      const more = p.collapse ? `<div class="gallery-more-wrap"><button type="button" class="gallery-more" aria-expanded="false">${lang === "en" ? "View full pages" : "전체 보기"}</button></div>` : "";
+      const more = p.collapse ? `<div class="gallery-more-wrap"><button type="button" class="gallery-more" aria-expanded="false">${MORE[lang][0]}</button></div>` : "";
       return `${cover}${tabs}<div class="${cls}"${gap}>${cols}</div>${more}`;
     }
     if (p.layout === "2") {
@@ -293,7 +345,8 @@
         .map((t) => `<p>${esc(t)}</p>`)
         .join("");
     };
-    const bodyKo = paras(content.body?.ko);
+    const mainLang = lang === "ja" && content.body?.ja ? "ja" : "ko";
+    const bodyKo = paras(content.body?.[mainLang]);
     const bodyEn = paras(content.body?.en);
     return `
         <div class="intro-split">
@@ -302,7 +355,7 @@
             <h1 class="intro-name">${nameHTML(content.name)}</h1>
           </div>
           ${bodyKo || bodyEn ? `<div class="intro-body">
-            ${bodyKo ? `<div class="intro-ko" lang="ko">${bodyKo}</div>` : ""}
+            ${bodyKo ? `<div class="intro-ko" lang="${mainLang}">${bodyKo}</div>` : ""}
             ${bodyEn ? `<div class="intro-en" lang="en">${bodyEn}</div>` : ""}
           </div>` : ""}
         </div>`;
@@ -325,6 +378,28 @@
     </dl>`;
   }
 
+  // 브랜드 컨셉 섹션 (data.js의 concept) — 로고 · 대표 비주얼 · 컨셉 문구 · 컬러 · 추가 이미지
+  function conceptHTML(p) {
+    const c = p.concept;
+    if (!c) return "";
+    const lines = (v) => (Array.isArray(tx(v)) ? tx(v) : [tx(v)]).filter(Boolean).map(esc).join("<br>");
+    const colors = (c.colors || [])
+      .map((k) => {
+        const fill = k.image ? `background-image:url('${img(p, k.image)}')` : `background:${k.hex}`;
+        return `<li><span class="concept-chip" style="${fill}"></span><span class="concept-chip-name">${esc(tx(k.name))}</span></li>`;
+      })
+      .join("");
+    return `<section class="concept">
+      ${c.logo ? `<img class="concept-logo" src="${img(p, c.logo)}" alt="${esc(tx(p.title))} logo">` : ""}
+      ${c.hero ? `<img class="concept-hero" src="${img(p, c.hero)}" alt="">` : ""}
+      ${c.title ? `<h2 class="concept-title">${esc(tx(c.title))}</h2>` : ""}
+      ${c.body ? `<p class="concept-body" lang="${lang}">${lines(c.body)}</p>` : ""}
+      ${c.tags ? `<p class="concept-tags">${lines(c.tags)}</p>` : ""}
+      ${colors ? `<ul class="concept-colors">${colors}</ul>` : ""}
+      ${(c.extra || []).map((f) => `<img class="concept-extra" src="${img(p, f)}" alt="" loading="lazy">`).join("")}
+    </section>`;
+  }
+
   function renderProject(slug) {
     const idx = visible.findIndex((p) => p.slug === slug);
     const p = visible[idx] || PROJECTS.find((x) => x.slug === slug);
@@ -341,6 +416,7 @@
         </div>
         ${introHTML(p)}
         ${projectFactsHTML(p)}
+        ${conceptHTML(p)}
         ${galleryHTML(p)}
         <nav class="pager">
           <a href="#p-${prev.slug}"><span class="eyebrow">${t("prev")}</span><strong>${esc(tx(prev.title))}</strong></a>
@@ -366,7 +442,7 @@
       more.addEventListener("click", () => {
         const open = g.classList.toggle("is-collapsed") === false;
         more.setAttribute("aria-expanded", String(open));
-        more.textContent = open ? (lang === "en" ? "Fold" : "접기") : lang === "en" ? "View full pages" : "전체 보기";
+        more.textContent = MORE[lang][open ? 1 : 0];
         if (!open) g.scrollIntoView({ block: "start" });
       });
   }
@@ -377,20 +453,20 @@
       `<ul class="rows">${arr.map((r) => `<li><span class="when">${esc(r[key] || "")}</span><span>${esc(tx(r))}</span></li>`).join("")}</ul>`;
     app.innerHTML = `
       <section class="wrap">
-        <div class="about-hero">
+        ${SITE.motto || tx(SITE.intro) ? `<div class="about-hero">
           <!-- 이름·직함(SITE.title)·업무범위(SITE.scope) 줄은 제거 — 가치관 문구만 표시 -->
           ${SITE.motto ? `<h1 class="display motto">${esc(tx(SITE.motto))}</h1>` : ""}
           <p class="intro">${esc(tx(SITE.intro))}</p>
-        </div>
+        </div>` : ""}
         ${PROFILE.director ? `<div class="section"><h2 class="eyebrow">${t("director")}</h2>
           <div class="director">
             <p class="director-name">${esc(tx(PROFILE.director.name)).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>")}</p>
             ${PROFILE.director.groups.map((g) => `<ul class="director-group">${(tx(g) || []).map((line) => `<li>${esc(line)}</li>`).join("")}</ul>`).join("")}
           </div>
         </div>` : ""}
-        <div class="section"><h2 class="eyebrow">${t("caps")}</h2>
+        ${PROFILE.showCapabilities === false ? "" : `<div class="section"><h2 class="eyebrow">${t("caps")}</h2>
           <div class="caps">${PROFILE.capabilities.map((c) => `<div><h3>${esc(tx(c.title))}</h3><p>${esc(tx(c.body))}</p></div>`).join("")}</div>
-        </div>
+        </div>`}
         <div class="section"><h2 class="eyebrow">${t("selected")}</h2>${rows(PROFILE.projects, "year")}</div>
         <!-- Experience·Education·Languages는 Brand Director로 통합 (data.js의 원래 데이터는 남겨 둠) -->
       </section>`;
@@ -401,11 +477,11 @@
     app.innerHTML = `
       <section class="wrap contact">
         <h1 class="display">Contact</h1>
-        <p class="eyebrow">${t("contactLead")}</p>
         <div class="mail-row">
-          <span class="mail" id="mail">${esc(SITE.email)}</span>
+          <span class="mail"><span class="mail-label">E.</span> <span id="mail">${esc(SITE.email)}</span></span>
           <button type="button" class="copy" id="copy-mail">${t("copy")}</button>
         </div>
+        ${SITE.phone ? `<div class="mail-row"><span class="mail"><span class="mail-label">M.</span> ${esc(SITE.phone)}</span></div>` : ""}
         <div class="links">${SITE.links.map((l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`).join("")}</div>
       </section>`;
     const btn = document.getElementById("copy-mail");

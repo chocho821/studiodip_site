@@ -602,10 +602,16 @@ button {
 }
 .mail {
   font-family: var(--font-display);
-  font-size: clamp(22px, 3.4vw, 44px);
+  font-size: clamp(18px, 2.2vw, 30px); /* 이전: clamp(22px, 3.4vw, 44px) */
   font-weight: 500;
-  user-select: all;
   overflow-wrap: anywhere;
+}
+.mail-label {
+  color: var(--muted);
+  margin-right: 0.2em;
+}
+.contact .mail-row + .mail-row {
+  margin-top: -16px; /* E. / M. 두 줄 간격 좁게 */
 }
 .copy {
   font-size: 13px;
@@ -855,10 +861,49 @@ html[lang="ko"] .eyebrow {
 .gallery-rows .row.is-inset { padding-inline: var(--inset); } /* 좌우 여백 (%) */
 .gallery-rows .row.is-pad { padding-block: var(--pad); } /* 위아래 여백 (%) */
 .gallery-rows .row figure { background: transparent; }
+/* ratio: 행 안 이미지를 같은 비율로 잘라 맞춤 (예: 1 = 정사각형) */
+.gallery-rows .row.is-ratio figure img { aspect-ratio: var(--ratio); width: 100%; height: auto; object-fit: cover; }
+/* 글 행 (text) — 구분선 + 제목 / 역할·설명 */
+.gallery-rows .row.row-text {
+  grid-template-columns: 57% 1fr; /* 가이드: 제목 11% / 설명 60% 지점 */
+  gap: 0;
+  padding: calc(var(--base, 16px) * 4.5) 3.5% calc(var(--base, 16px) * 5) 11%;
+  border-top: 1px solid var(--line);
+  font-size: var(--base, 16px);
+}
+/* inset이 있는 글 행: 구분선·제목·본문을 위 이미지 폭(좌우 inset)에 맞춤 */
+.gallery-rows .row.row-text.is-inset {
+  margin-inline: var(--inset);
+  padding-inline: 0;
+  grid-template-columns: 60% 1fr; /* 제목 시작 = 선 시작, 본문 끝 = 선 끝 */
+}
+.row-text-title {
+  margin: 0;
+  font-family: "Montserrat", var(--font-body);
+  font-size: 1.6em;
+  font-weight: 700;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+.row-text-body p {
+  margin: 0;
+  font-size: 0.85em;
+  line-height: 1.6;
+}
+.row-text-body .row-text-roles {
+  margin-bottom: 1.4em;
+  font-family: "Montserrat", var(--font-body);
+  font-weight: 700;
+  line-height: 1.35;
+}
 @media (max-width: 600px) {
   .gallery-rows .row.cols-2,
   .gallery-rows .row.cols-3 { grid-template-columns: 1fr; }
+  .gallery-rows .row.is-fr { grid-template-columns: 1fr !important; }
   .gallery-rows .row.is-inset { padding-inline: calc(var(--inset) / 2); }
+  .gallery-rows .row.row-text { grid-template-columns: 1fr; gap: 20px; padding: 48px 0; }
+  .gallery-rows .row.row-text.is-inset { grid-template-columns: 1fr; margin-inline: calc(var(--inset) / 2); }
+  .row-text-body p { font-size: 0.875rem; }
 }
 
 /* ---------- 상세 소개·정보: 피그마 1440 프레임 비율 (rem·em) ----------
@@ -1064,4 +1109,106 @@ html[lang="ko"] .eyebrow {
   position: absolute;
   object-fit: cover;
   animation: none;
+}
+
+/* ---------- 일본어(JP) — 일본어 글꼴 우선 ---------- */
+html:lang(ja) {
+  --font-display: "Archivo", "Noto Sans JP", "Pretendard Variable", Pretendard, sans-serif;
+  --font-body: "Noto Sans JP", "Hiragino Sans", "Yu Gothic", "Pretendard Variable", Pretendard, sans-serif;
+  --font-mono: "Noto Sans JP", "Pretendard Variable", Pretendard, sans-serif;
+}
+/* 일본어는 띄어쓰기가 없어 keep-all이면 문장 단위로 줄바꿈됨 → 일반 줄바꿈 + 금칙 처리 */
+html:lang(ja) body {
+  word-break: normal;
+  line-break: strict;
+}
+html:lang(ja) .intro-ko {
+  line-height: 1.9;
+  text-transform: none;
+}
+
+/* ---------- 브랜드 컨셉 섹션 (concept) ----------
+   크기는 em = 화면 1440px 기준 16px(--base)에 비례 — 피그마 시안 비율 */
+.concept {
+  font-size: var(--base, 16px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding-block: 9em 6em;
+}
+.concept-logo {
+  width: min(26.5em, 62%); /* 425 — 2026-12-10 15% 축소 (이전 500) */
+  height: auto;
+}
+.concept-hero {
+  width: min(25.85em, 68%); /* 414 — 15% 축소 (이전 487) */
+  height: auto;
+  margin-top: 5.3em;
+}
+.concept-title {
+  margin: 5.6em 0 0;
+  font-family: "Montserrat", var(--font-body);
+  font-size: 0.75em; /* 12 */
+  font-weight: 700;
+  text-transform: uppercase;
+}
+.concept-body {
+  margin: 2.2em 0 0;
+  font-size: 0.84em; /* 13.5 */
+  line-height: 1.55;
+}
+.concept-tags {
+  margin: 3em 0 0;
+  font-size: 0.7em; /* 11 */
+  line-height: 1.45;
+  opacity: 0.85;
+}
+.concept-colors {
+  display: flex;
+  justify-content: center;
+  gap: 4em; /* 65 */
+  width: 100%;
+  margin: 5em 0 0;
+  padding: 0;
+  list-style: none;
+}
+.concept-colors li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2.4em;
+  width: min(14em, 27vw); /* 225 */
+}
+.concept-chip {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background-size: cover;
+  background-position: center;
+}
+.concept-chip-name {
+  font-family: "Montserrat", var(--font-body);
+  font-size: 0.72em;
+}
+.concept-extra {
+  width: min(35em, 80%);
+  height: auto;
+  margin-top: 5.6em;
+}
+@media (max-width: 860px) {
+  .concept {
+    padding-block: 72px 56px;
+  }
+  .concept-body,
+  .concept-tags {
+    padding-inline: 8px;
+  }
+  .concept-body {
+    font-size: 0.875rem;
+  }
+  .concept-colors {
+    gap: 5vw;
+  }
 }

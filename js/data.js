@@ -5,22 +5,23 @@
    ========================================================= */
 
 const SITE = {
-  name: { ko: "CEH", en: "CEH" }, // ← 이름으로 교체
-  email: "studio_dip@naver.com", // ← 공개할 이메일로 교체
+  name: { ko: "CHO.EH", en: "CHO.EH" }, // ← 로고·푸터 이름
+  email: "studio_dip@naver.com", // ← Contact 이메일 (COPY 버튼)
+  phone: "+82 10 2632 1749", // ← Contact 전화번호
   links: [],
   title: "Brand Director",
   scope: "Brand Development · Creative Direction · Product Planning & Design",
-  // About 맨 위 큰 제목 (줄바꿈 그대로 표시)
-  motto: `be Creative
-in Essence
-from Heritage`,
+  // About 맨 위 큰 제목 — 비워 두면 표시 안 함 (이전 문구: be Creative / in Essence / from Heritage)
+  motto: "",
   // About 큰 제목 아래 가치관 본문 — 여러 줄은 백틱(`)으로 감쌉니다. 큰따옴표(")는 한 줄만 가능
-  intro: {
-    ko: `새로운 시각으로 바라보고, 깊이 있는 탐구로 본질을 짚어냅니다. 브랜드가 지닌 고유한 가치를 발견하고, 새로운 경험으로 완성합니다.
-각 분야의 전문성을 갖춘 파트너들과 함께 사고와 기술, 전략과 디자인의 경계를 연결하며 브랜드의 가능성을 확장합니다.`,
-    en: `We look at things from a fresh perspective and get to the heart of them through in-depth exploration. We uncover the unique value each brand holds and shape it into new experiences.
-Together with partners who bring expertise in their own fields, we bridge thinking and craft, strategy and design, to expand what a brand can become.`,
-  },
+  // About 맨 위 소개문 — 2026-12-10 삭제 (비워 두면 표시 안 함). 이전 문구는 아래 주석
+  intro: { ko: "", en: "" },
+  //   intro: {
+  //     ko: `새로운 시각으로 바라보고, 깊이 있는 탐구로 본질을 짚어냅니다. 브랜드가 지닌 고유한 가치를 발견하고, 새로운 경험으로 완성합니다.
+  // 각 분야의 전문성을 갖춘 파트너들과 함께 사고와 기술, 전략과 디자인의 경계를 연결하며 브랜드의 가능성을 확장합니다.`,
+  //     en: `We look at things from a fresh perspective and get to the heart of them through in-depth exploration. We uncover the unique value each brand holds and shape it into new experiences.
+  // Together with partners who bring expertise in their own fields, we bridge thinking and craft, strategy and design, to expand what a brand can become.`,
+  //   },
 };
 
 /* 카테고리 (필터에 표시되는 순서) */
@@ -101,91 +102,153 @@ const PROJECTS = [
     year: "2021–2022",
     client: { ko: "Dalcomhan Soop", en: "Dalcomhan Soop" },
     title: { ko: "Dalcomhan Soop", en: "Dalcomhan Soop" },
-    role: "Brand Development",
+    role: "Brand Lead & Creative Director",
 
     //  role: "Brand Look Development, Brand Concept and Graphic Design, Package Planning and design, Promotion planning, Photo Direction ",
 
     scope: {
-      ko: [
-        "브랜드 컨셉 빌딩",
-        "네이밍",
-        "브랜드 아이덴티티",
-        "패키지 기획·디자인",
-        "프로모션 기획",
-        "연출 촬영",
-      ],
-      en: [
-        "Brand Concept",
-        "Naming",
-        "Brand Identity",
-        "Package Planning & Design",
-        "Promotion Planning",
-        "Photo Direction",
-      ],
+      ko: ["Brand Building & Development", "E-commerce Operations & Store Management", "Visual Direction & Design", "Product Photography Direction"],
+      en: ["Brand Building & Development", "E-commerce Operations & Store Management", "Visual Direction & Design", "Product Photography Direction"],
     },
     summary: {
-      ko: "몽환의 숲을 컨셉으로 한 디저트 브랜드. 숲을 상징하는 삼각형을 모티브로 패키지 구조를 설계하고, 크리스마스·빼빼로데이 등 시즈널 에디션의 토퍼 구성품 기획과 연출 촬영까지 브랜드의 룩(LOOK) 전반",
-      en: "A dessert brand built around a dreamlike forest. The package structure takes the forest's triangle as its motif, and the brand look extends to seasonal editions — Christmas, Pepero Day — with topper sets, styling and photo direction.",
+      ko: "‘몽환의 숲’을 콘셉트로 한 온라인 디저트 브랜드 달콤한 숲의 브랜드 구축, 비주얼 디렉팅, 스토어 운영 전반을 맡았습니다.",
+      en: "I led brand development and visual direction for Dalcomhan Soop, an online dessert brand inspired by a dreamlike forest, and oversaw store operations.",
     },
     intro: {
-      kicker: "Brand Development · 2021–2022",
+      kicker: "Brand Development",
       name: "Dalcomhan Soop",
       roles: {
-        ko: [
-          "브랜드 컨셉 빌딩",
-          "네이밍",
-          "브랜드 아이덴티티",
-          "패키지 기획·디자인",
-          "프로모션 기획",
-          "연출 촬영",
-        ],
-        en: [
-          "Brand Concept",
-          "Naming",
-          "Brand Identity",
-          "Package Planning & Design",
-          "Promotion Planning",
-          "Photo Direction",
-        ],
+        ko: ["Brand Building & Development", "E-commerce Operations & Store Management", "Visual Direction & Design", "Product Photography Direction"],
+        en: ["Brand Building & Development", "E-commerce Operations & Store Management", "Visual Direction & Design", "Product Photography Direction"],
       },
       body: {
-        ko: [
-          "몽환의 숲을 컨셉으로 한 디저트 브랜드. 숲을 상징하는 삼각형을 모티브로 패키지 구조를 설계하고, 크리스마스·빼빼로데이 등 시즈널 에디션의 토퍼 구성품 기획과 연출 촬영까지 브랜드의 룩(LOOK) 전반",
-        ],
-        en: [
-          "A dessert brand built around a dreamlike forest. The package structure takes the forest's triangle as its motif, and the brand look extends to seasonal editions — Christmas, Pepero Day — with topper sets, styling and photo direction.",
-        ],
+        ko: ["‘몽환의 숲’을 콘셉트로 한 온라인 디저트 브랜드 달콤한 숲의 브랜드 구축, 비주얼 디렉팅, 스토어 운영 전반을 맡았습니다.", "브랜드 콘셉트와 비주얼 아이덴티티를 개발하고, 숲을 상징하는 삼각형을 모티브로 패키지 구조를 설계했습니다. 시즌별 프로모션에서는 한정 에디션을 기획하고, 토퍼와 콤비네이션 패키지 등 제품 구성부터 촬영 연출까지 담당했습니다."],
+        en: ["I led brand development and visual direction for Dalcomhan Soop, an online dessert brand inspired by a dreamlike forest, and oversaw store operations.", "I developed the brand concept and visual identity and designed the packaging structure around a triangular motif that represents the forest. For seasonal promotions, I planned limited editions, developed toppers and packaging for assorted sets, and directed product photography."],
       },
     },
-    thumbs: ["01.jpg", "03.jpg", "06.jpg"],
-    images: [
-      "01.jpg",
-      "02.jpg",
-      "03.jpg",
-      "04.jpg",
-      "06.jpg",
-      "07.jpg",
-      "08.jpg",
+    // 브랜드 컨셉 섹션 — 정보 표와 상세 이미지 사이에 표시 (파일은 images/dalcomhan-soop/concept/)
+    concept: {
+      logo: "concept/logo.svg",
+      hero: "concept/hero.webp",
+      title: "Visual Concept",
+      body: {
+        ko: [
+          "몽환적이고 동화적인 무드의 롤리 상점 달콤한 숲은",
+          "달콤한 상상의 세계를 여는 문이 되어 당신을 신비로운 과자 세상으로 안내합니다.",
+          "꿈같은 달콤함을 선사하는 상상의 숲에서 당신을 기다립니다.",
+        ],
+        en: [
+          "Dalcomhan Soop, a lolly shop with a dreamlike, fairy-tale mood,",
+          "becomes a door to a sweet world of imagination, guiding you into a mysterious land of confections.",
+          "It awaits you in an imaginary forest of dreamlike sweetness.",
+        ],
+      },
+      tags: {
+        ko: ["# 시간, 비밀의 공간, 차원의 시공간 이야기, 상상의 숲,", "과자 세상, 몽환적인, 신비로운, 동화적인, 유니크"],
+        en: ["# Time, Secret Space, A Tale Across Dimensions, Imaginary Forest,", "Confectionery World, Dreamlike, Mysterious, Fairy-tale, Unique"],
+      },
+      colors: [
+        { name: "Mystical violet", hex: "#c0abd2" },
+        { name: "Forest green", hex: "#2b5539" },
+        { name: "Hologram Gradation", image: "concept/chip-hologram.webp" },
+      ],
+    },
+    thumbs: ["thumb.jpg"],
+    // 상세 배치 — 가이드(dalsoop_guide) 기준. 웹용 이미지는 web/ 폴더 (원본은 .gitignore)
+    rows: [
+      "web/main.jpg",
+      "web/package.jpg",
+      { cols: ["web/flavor1.jpg"], inset: 10.8 },
+      { cols: ["web/flavor2.jpg", "web/flavor3.jpg"], inset: 10.8 },
+      // ▼ 'Everything is Possible' 패키지 사진(로고 포함)이 들어갈 자리 — 파일을 받으면 추가
+      { cols: ["web/macaron.jpg", "web/minipac.jpg"], ratio: 1 },
+      {
+        space: 80,
+        text: {
+          title: "Seasonal Editions",
+          roles: ["Promotion & Product Planning", "Art & Photo Direction", "Packaging & Graphic Design"],
+          body: {
+            ko: [
+              "시즌별 테마를 반영한 한정 에디션을 기획하였습니다.",
+              "홀리데이 에디션은 기존 상품 패키지 2세트를 활용해 시즌 전용 커버 패키지와 데코픽을 개발하고, 마카롱을 홀리데이 케이크처럼 즐길 수 있도록 새로운 브랜드 경험을 연출하였습니다.",
+            ],
+            en: [
+              "I planned limited editions that reflect each season's theme.",
+              "For the Holiday Edition, I developed a seasonal cover package and decorative picks built around two existing product sets, creating a new brand experience that lets customers enjoy macarons like a holiday cake.",
+            ],
+          },
+        },
+      },
+      "web/holiday.jpg",
+      "web/holiday1.jpg",
+      "web/holiday2.jpg",
+      { cols: ["web/luckyedition.jpg"], space: 80 },
+      { cols: ["web/mark.svg"], inset: 38.8, space: 240 },
     ],
+    images: ["web/main.jpg", "web/package.jpg", "web/flavor1.jpg", "web/flavor2.jpg", "web/flavor3.jpg", "web/macaron.jpg", "web/minipac.jpg", "web/holiday.jpg", "web/holiday1.jpg", "web/holiday2.jpg", "web/luckyedition.jpg"],
   },
   {
     slug: "kamakura",
     category: "branding",
     year: "2026",
-    client: { ko: "KAMAKURA", en: "KAMAKURA" },
+    clientLabel: "Brand",
+    client: { ko: "KAMAKURA KOREA (In-house)", en: "KAMAKURA KOREA (In-house)" },
     title: { ko: "KAMAKURA Dosan", en: "KAMAKURA Dosan" },
-    role: "Planning & Operations Lead",
-    // ▼ 초안입니다 — 소개 문구·작업 범위·상세 이미지는 직접 수정해 주세요
+    role: "Head of New Business Dept.",
     scope: {
-      ko: ["Store Planning", "Menu Development", "Brand Operations"],
-      en: ["Store Planning", "Menu Development", "Brand Operations"],
+      ko: ["Brand Marketing", "Brand Localization", "Pop-up Store"],
+      en: ["Brand Marketing", "Brand Localization", "Pop-up Store"],
     },
     summary: {
-      ko: "글로벌 디저트 브랜드 KAMAKURA 도산점의 기획과 운영을 총괄했습니다.",
-      en: "Led the planning and operations of KAMAKURA Dosan, a global dessert brand.",
+      ko: "전 세계 16개국에 진출해 있는 글로벌 디저트 브랜드 KAMAKURA의 서울 도산점 운영과 브랜드 마케팅을 총괄했습니다.",
+      en: "Led store operations and brand marketing for the Seoul Dosan store of KAMAKURA, a global dessert brand present in 16 countries.",
     },
-    thumbs: ["thmb2.jpg"],
-    images: ["thmb2.jpg", "kinako.jpg", "thmb.jpg"],
+    intro: {
+      kicker: "Global Dessert Brand",
+      name: "**KAMAKURA** Dosan",
+      body: {
+        ko: [
+          "전 세계 16개국에 진출해 있는 글로벌 디저트 브랜드 KAMAKURA의 서울 도산점 운영과 브랜드 마케팅을 총괄하는 역할을 수행하였습니다.",
+          "브랜드의 현지화를 위한 핵심 메뉴의 기획과 플레이팅, 그리고 한국 한정판 디저트를 개발하였고 기획상품 구성, 공간 VMD, 프로모션을 총괄하였습니다.",
+          "현대백화점 무역센터점, 판교점의 팝업스토어를 성공적으로 운영하였습니다.",
+        ],
+        en: [
+          "I led store operations and brand marketing for the Seoul Dosan store of KAMAKURA, a global dessert brand present in 16 countries.",
+          "To localize the brand, I planned the core menu and its plating and developed Korea-exclusive limited-edition desserts, while overseeing merchandise planning, space VMD and promotions.",
+          "I also successfully ran pop-up stores at Hyundai Department Store's Trade Center and Pangyo locations.",
+        ],
+      },
+    },
+    thumbs: ["main.jpg"],
+    // 상세 배치 — 가이드(kamakura.jpg) 기준. 웹용 이미지는 web/ 폴더 (원본은 .gitignore)
+    rows: [
+      "web/main.jpg",
+      { cols: ["web/cutting.jpg", "web/store2.jpg"] },
+      { cols: ["web/gimono.jpg"], inset: 6 },
+      {
+        space: 80,
+        inset: 6, // 위 기모노 이미지와 같은 폭
+        text: {
+          title: "Menu R&D",
+          body: {
+            ko: [
+              "아이템의 선정부터 소재의 레이어드와 조합을 직접 구상하였고, 여러번에 걸친 연구개발로 식감과 플레이버를 도출하고, 메뉴의 플레이팅과 연출, 이미지 촬영 등 메뉴 론칭의 전반적인 업무를 수행하였습니다.",
+            ],
+            en: [
+              "From selecting each item to designing the layers and combinations of ingredients, I developed the menu myself. Through repeated R&D I refined its texture and flavor, and handled every stage of the menu launch, including plating, styling and photography.",
+            ],
+          },
+        },
+      },
+      { cols: ["web/matchaposter.jpg"], inset: 6 },
+      { cols: ["web/poster1.jpg", "web/poster2.jpg", "web/poster3.jpg"] },
+      { cols: ["web/window.jpg", "web/thmb.jpg"], fr: [0.75, 1] },
+      { cols: ["web/bluebox.jpg"], space: 110 },
+      { cols: ["web/woodbox.jpg", "web/kinakobox.jpg"], fr: [0.81, 1] },
+      { cols: ["web/store1.jpg"], ratio: 1.45 },
+      "web/store.jpg",
+    ],
+    images: ["web/main.jpg", "web/cutting.jpg", "web/store2.jpg", "web/gimono.jpg", "web/matchaposter.jpg", "web/poster1.jpg", "web/poster2.jpg", "web/poster3.jpg", "web/window.jpg", "web/thmb.jpg", "web/bluebox.jpg", "web/woodbox.jpg", "web/kinakobox.jpg", "web/store1.jpg", "web/store.jpg"],
   },
   {
     slug: "dermalogica",
@@ -196,7 +259,7 @@ const PROJECTS = [
     title: { ko: "Dermalogica", en: "Dermalogica" },
     role: "Product detail Page Design",
     scope: {
-      ko: ["상세페이지 디자인", "촬영 아트디렉션"],
+      ko: ["Product Page Design", "Photo Art Direction"],
       en: ["Product Page Design", "Photo Art Direction"],
     },
     summary: {
@@ -260,43 +323,48 @@ const PROJECTS = [
         ],
       },
     },
-    thumbs: ["thmb.jpg", "03.jpg", "02.jpg"], // thmb.jpg = 01.png에서 도로를 줄여 자른 썸네일 전용
-    images: ["01.png", "02.jpg", "03.jpg", "04.jpg", "05.jpg"],
+    thumbs: ["thmb.jpg", "etc/03.jpg", "etc/02.jpg"], // 썸네일은 게시 버전 유지 (예전 02·03은 etc/ 폴더로 이동됨) // thmb.jpg = 01.png에서 도로를 줄여 자른 썸네일 전용
+    images: ["01.png", "02.png", "03.jpg", "04.png", "web/05.jpg"], // web/05.jpg = 스크린샷 2025-02-23 (한글 파일명이라 웹용으로 복사)
   },
   {
     slug: "dubgeop-bonbon",
     category: "product",
     year: "2023",
-    client: { ko: "하이트진로", en: "HiteJinro" },
+    client: { ko: "HiteJinro", en: "HiteJinro" },
     title: {
       ko: "Bonbon Chocolate _HiteJinro",
       en: "Dubgeop Bonbon Chocolate",
     },
     role: "Product Planning & Design",
     scope: {
-      ko: ["제품 컨셉 기획", "식용 프린팅 활용", "패키지 기획·디자인", "상세페이지", "촬영 아트디렉션"],
+      ko: ["Product Concept", "Edible Printing", "Package Planning & Design", "Product Detail Page", "Photo Art Direction"],
       en: ["Product Concept", "Edible Printing", "Package Planning & Design", "Product Detail Page", "Photo Art Direction"],
     },
     summary: {
       ko: "하이트진로의 두꺼비 캐릭터를 명화로 패러디하고 식용 프린팅으로 구현한 봉봉 초콜릿. 루브르 박물관을 비튼 '진-로브르'를 컨셉으로 기획했습니다.",
       en: "Bonbon chocolates printed with famous-painting parodies of HiteJinro's toad character, conceived as 'Jin-louvre', a play on the Louvre.",
     },
-    thumbs: ["01.jpg", "02.jpg", "03.jpg"],
-    images: ["01.jpg", "02.jpg", "03.jpg"],
+    thumbs: ["thumb.jpg"],
+    images: [],
+    // 상세페이지(세로로 긴 이미지, 3000px씩 4조각으로 이어 붙임) — 원본 폭 694px이라 좌우 여백을 두고 표시
+    rows: [{ stack: ["web/bonbon-01.jpg", "web/bonbon-02.jpg", "web/bonbon-03.jpg", "web/bonbon-04.jpg"], inset: 32 }],
   },
   // TODO: 임시 등록 — 내용 채우기
   {
     slug: "sogonsogon",
     category: "product", // TODO: branding / product / goods / space
-    year: "",
-    client: { ko: "", en: "" },
-    title: { ko: "Sogonsogon", en: "Sogonsogon" },
-    role: "",
+    year: "2025",
+    client: { ko: "UNILEVER", en: "UNILEVER" },
+    title: { ko: "Dermalogica x sogonsogon", en: "Dermalogica x sogonsogon" },
+    role: "Art & Photo Direction, Product Page Design",
     scope: {
-      ko: ["촬영 아트디렉션"],
-      en: ["Photo Art Direction"],
+      ko: ["Art & Photo Direction", "Product Page Design"],
+      en: ["Art & Photo Direction", "Product Page Design"],
     },
-    summary: { ko: "", en: "" },
+    summary: {
+      ko: "글로벌 스킨케어 브랜드 더말로지카와 패브릭 에이전시 소곤소곤의 콜라보레이션 프로젝트로, 촬영 연출과 상품 페이지 디자인을 담당했습니다.",
+      en: "A collaboration between the global skincare brand Dermalogica and the fabric agency sogonsogon, for which I handled photo direction and product page design.",
+    },
     thumbs: ["01.jpg", "02.jpg", "03.jpg"],
     images: ["01.jpg", "02.jpg", "03.jpg", "04.mp4"],
   },
@@ -304,66 +372,37 @@ const PROJECTS = [
     slug: "himiel_promotion",
     category: "branding",
     year: "2021–2022",
-    client: { ko: "하이미엘", en: "HIMIEL" },
+    client: { ko: "HIMIEL", en: "HIMIEL" },
     title: { ko: "HIMIEL Seasonal Promotion", en: "HIMIEL Seasonal Promotion" },
     role: "Creative Director",
     scope: {
-      ko: ["시즈널 패키지", "프로모션 기획", "촬영 아트디렉션"],
+      ko: ["Seasonal Package", "Promotion Planning", "Photo Art Direction"],
       en: ["Seasonal Package", "Promotion Planning", "Photo Art Direction"],
     },
     summary: {
-      ko: "발렌타인, 크리스마스 등 시즌별 마카롱 패키지와 프로모션 비주얼, 컨셉 촬영.",
-      en: "Seasonal macaron packaging, promotion visuals and concept shoots for Valentine's Day and Christmas.",
+      ko: "디저트 부티크 하이미엘의 시즌별 프로모션을 기획했습니다. 발렌타인데이와 크리스마스 등 시즌 테마에 맞춘 마카롱 패키지를 개발하고, 프로모션 비주얼 제작부터 컨셉 촬영 연출까지 총괄했습니다.",
+      en: "I planned seasonal promotions for the dessert boutique HIMIEL. I developed macaron packaging themed for occasions such as Valentine's Day and Christmas, and oversaw everything from promotional visuals to concept photography.",
     },
     thumbs: ["02.jpg"], // 목록 썸네일
-    images: [
-      "01.jpg",
-      "02.jpg",
-      "03.jpg",
-      "04.jpg",
-      "08.jpg",
-      "09.jpg",
-      "10.jpg",
-      "10-1.jpg",
-      "11.png",
-      "12.jpg",
-    ],
+    images: ["01.jpg", "02.jpg", "03.jpg", "04.jpg", "web/05.jpg", "web/06.jpg", "07.jpg", "web/08.jpg"], // 번호 순서. 05·06·08은 web/ 축소본, no.jpg는 사용 안 함
   },
   {
     slug: "himiel",
     category: "branding",
     year: "2021–2022",
-    client: { ko: "하이미엘", en: "HIMIEL" },
+    client: { ko: "HIMIEL", en: "HIMIEL" },
     title: {
       ko: "HIMIEL",
       en: "HIMIEL",
     },
-    role: "Brand Development",
+    role: "Brand Lead & Creative Director",
     scope: {
-      ko: [
-        "브랜드 컨셉 빌딩",
-        "네이밍",
-        "아이덴티티·캐릭터",
-        "제품·패키지 기획",
-        "3D 프린팅 전용 몰드",
-        "식용 프린팅 가니쉬",
-        "연출 촬영",
-        "상세페이지",
-      ],
-      en: [
-        "Brand Concept",
-        "Naming",
-        "Identity & Character",
-        "Product & Package Planning",
-        "3D-Printed Molds",
-        "Edible-Print Garnish",
-        "Photo Direction",
-        "Product Detail Page",
-      ],
+      ko: ["Brand Concept & Naming", "Identity & Character Design", "Product & Package Development", "Photo Art Direction", "Product Page Design"],
+      en: ["Brand Concept & Naming", "Identity & Character Design", "Product & Package Development", "Photo Art Direction", "Product Page Design"],
     },
     summary: {
-      ko: "꿀을 컨셉으로 한 디저트 부티크. 벌집의 육각 구조를 패키지 지기구조로 풀고, 3D 프린팅으로 전용 몰드를 제작해 슈가 반죽·초콜릿·식용 프린팅으로 마카롱 가니쉬를 개발했습니다. 시즈널 패키지와 컨셉 촬영까지 직접 디렉팅했습니다.",
-      en: "A honey-themed dessert boutique. The hive's hexagon became the package structure; custom molds made with 3D printing produced macaron garnishes in sugar paste, chocolate and edible print. Seasonal packaging and concept shoots were directed in-house.",
+      ko: "꿀을 컨셉으로 한 디저트 부티크 하이미엘의 브랜드 개발을 담당했습니다. 벌집의 육각 구조를 패키지 지기구조로 풀어내고, 3D 프린팅으로 전용 몰드를 제작해 슈가 반죽·초콜릿·식용 프린팅을 활용한 마카롱 가니쉬를 개발했습니다. 시즈널 패키지 기획부터 컨셉 촬영 연출까지 브랜드의 비주얼 전반을 총괄했습니다.",
+      en: "I led brand development for HIMIEL, a honey-themed dessert boutique. I translated the hexagonal structure of a honeycomb into the packaging's paper structure and created custom molds with 3D printing to develop macaron garnishes made with sugar paste, chocolate and edible printing. I also oversaw the brand's overall visuals, from seasonal packaging to concept photography.",
     },
     thumbs: ["01.jpg", "03.jpg", "04.jpg"],
     images: [
@@ -382,10 +421,10 @@ const PROJECTS = [
     category: "product",
     year: "2025",
     client: { ko: "UNILEVER", en: "UNILEVER" },
-    title: { ko: "Dove", en: "Dove" },
+    title: { ko: "Dove photo directing", en: "Dove photo directing" },
     role: "Visual Design",
     scope: {
-      ko: ["프로모션 비주얼", "촬영 아트디렉션"],
+      ko: ["Promotion Visual", "Photo Art Direction"],
       en: ["Promotion Visual", "Photo Art Direction"],
     },
     summary: {
@@ -400,8 +439,8 @@ const PROJECTS = [
     category: "space",
     year: "2023",
     client: {
-      ko: "제25회 세계스카우트잼버리",
-      en: "25th World Scout Jamboree",
+      ko: "25th World Scout Jamboree Organizing Committee",
+      en: "25th World Scout Jamboree Organizing Committee",
     },
     title: {
       ko: "새만금 세계스카우트잼버리 사이니지",
@@ -474,11 +513,11 @@ const PROJECTS = [
     slug: "nexis-design-group",
     category: "branding",
     year: "2026",
-    client: { ko: "넥시스디자인그룹", en: "Nexis design group" },
+    client: { ko: "Nexis design group", en: "Nexis design group" },
     title: { ko: "klant", en: "klant" },
     role: "Art Director & Designer",
     scope: {
-      ko: ["편집 디자인"],
+      ko: ["Editorial Design"],
       en: ["Editorial Design"],
     },
     summary: {
@@ -529,7 +568,6 @@ const PROJECTS = [
     // 썸네일 전용 (목록 화면)
     thumbs: ["thmb.png"],
     // 상세: 맨 위 3종 목업 → 3열(제품별 상세) · 모바일은 탭 · 처음엔 접힌 상태
-    cover: "thmb.png",
     colLabels: ["Hyalgen Jelly", "Aloe Jelly", "Lacto-Biome"],
     colGap: 0,
     collapse: true,
@@ -582,7 +620,7 @@ const PROJECTS = [
     layout: "2",
     category: "product",
     year: "2024",
-    client: { ko: "THE EL GROUP", en: "The El group" },
+    client: { ko: "The El group", en: "The El group" },
     title: { ko: "Aearo", en: "Aearo" },
     role: "Planning & Design Lead",
     scope: {
@@ -614,14 +652,19 @@ const PROJECTS = [
     slug: "mozart-10th",
     category: "goods",
     year: "2020",
-    client: { ko: "EMK 뮤지컬컴퍼니", en: "EMK Musical Company" },
+    client: { ko: "EMK Musical Company", en: "EMK Musical Company" },
     title: {
       ko: "뮤지컬 모차르트 10주년 굿즈",
       en: "Musical Mozart! 10th Anniversary Goods",
     },
     role: "Product Planning & Design",
     scope: {
-      ko: ["상품 기획", "AR 포토카드 기획", "패키지 기획·디자인", "상세페이지"],
+      ko: [
+        "Product Planning",
+        "AR Photo Card",
+        "Package Planning & Design",
+        "Product Detail Page",
+      ],
       en: [
         "Product Planning",
         "AR Photo Card",
@@ -630,11 +673,11 @@ const PROJECTS = [
       ],
     },
     summary: {
-      ko: "인쇄물에 증강현실(AR)을 적용한 포토카드를 기획했습니다. CJ ENM과 네오위즈가 공동 개발한 '모잉'과 협업했습니다.",
-      en: "Planned an AR-enabled printed photo card in collaboration with 'Moing', co-developed by CJ ENM and Neowiz.",
+      ko: "뮤지컬 모차르트의 10주년 기념 굿즈 프로젝트로, CJ ENM과 네오위즈가 공동 개발한 '모잉'과 협업하여 증강현실(AR)을 적용한 포토카드 & 티켓 세트의 기획과 디자인, 제작을 진행했습니다.",
+      en: "A 10th-anniversary merchandise project for the musical Mozart! In collaboration with 'Moing', co-developed by CJ ENM and Neowiz, I handled the planning, design and production of an AR-enabled photo card & ticket set.",
     },
     thumbs: ["01.jpg", "02.jpg"],
-    images: ["01.jpg", "02.jpg"],
+    images: ["02.jpg"], // 01.jpg(로고)는 썸네일 전용
   },
   {
     slug: "snack",
@@ -678,14 +721,18 @@ const PROJECTS = [
     slug: "seed-green",
     category: "product",
     year: "2023",
-    client: { ko: "곤지암리조트 화담숲", en: "Hwadam Forest, Konjiam Resort" },
+    client: { ko: "Hwadam Forest, Konjiam Resort", en: "Hwadam Forest, Konjiam Resort" },
     title: {
       ko: "SEED GREEN (in Hwadam Forest)",
       en: "Cafe Seed Green Products",
     },
     role: "Product Planning & Design",
     scope: {
-      ko: ["제품 기획·디자인", "쿠키 형태 디자인", "패키지 기획·디자인"],
+      ko: [
+        "Product Planning & Design",
+        "Cookie Shape Design",
+        "Package Planning & Design",
+      ],
       en: [
         "Product Planning & Design",
         "Cookie Shape Design",
@@ -700,14 +747,54 @@ const PROJECTS = [
     images: ["01.jpg", "02.jpg", "03.jpg", "04.jpg", "05.jpg", "06.jpg"],
   },
   {
+    slug: "gicb-2015",
+    category: "space",
+    year: "2015",
+    client: {
+      ko: "Gyeonggi International Ceramic Biennale",
+      en: "Gyeonggi International Ceramic Biennale",
+    },
+    title: {
+      ko: "경기세계도자비엔날레 전시 그래픽",
+      en: "GICB 2015 Exhibition Graphics",
+    },
+    role: "Exhibition Graphic Design",
+    scope: {
+      ko: ["Exhibition Graphics", "Promotional Materials", "Signage"],
+      en: ["Exhibition Graphics", "Promotional Materials", "Signage"],
+    },
+    summary: {
+      ko: "비엔날레 전반의 전시 공간 그래픽과 홍보물, 사인을 디자인했습니다.",
+      en: "Exhibition-space graphics, promotional materials and signage across the biennale.",
+    },
+    thumbs: ["thmb.jpg"], // 목록 썸네일
+    images: ["01.png", "02.png", "04.png", "03.png", "05.png", "06.png", "07.png", "09.png", "10.png"],
+    // 상세 배치 — 02(수렴과 확산 공모전)는 작게, 03·04 순서 바꿈, 08(복도·벽면) 제외
+    rows: [
+      "01.png",
+      { cols: ["02.png"], inset: 30 },
+      "04.png",
+      "03.png",
+      "05.png",
+      "06.png",
+      "07.png",
+      "09.png",
+      "10.png",
+    ],
+  },  {
     slug: "vixx",
+    hidden: true, // 2026-12-10 우선 숨김
     category: "goods",
     year: "",
-    client: { ko: "빅스(VIXX) 혁", en: "VIXX Hyuk" },
+    client: { ko: "VIXX Hyuk", en: "VIXX Hyuk" },
     title: { ko: "빅스 혁 시즈널 굿즈", en: "VIXX Hyuk Seasonal Goods" },
     role: "Product Planning & Design",
     scope: {
-      ko: ["상품 기획", "패키지 기획·디자인", "상세페이지"],
+      ko: [
+        "Product Planning",
+        "Package Planning & Design",
+        "Product Detail Page",
+      ],
       en: [
         "Product Planning",
         "Package Planning & Design",
@@ -725,11 +812,15 @@ const PROJECTS = [
     slug: "verivery",
     category: "goods",
     year: "2020",
-    client: { ko: "젤리피쉬 엔터테인먼트", en: "Jellyfish Entertainment" },
+    client: { ko: "Jellyfish Entertainment", en: "Jellyfish Entertainment" },
     title: { ko: "베리베리 팬미팅 굿즈", en: "VERIVERY Fan Meeting Goods" },
     role: "Product Planning & Design",
     scope: {
-      ko: ["상품 기획", "패키지 기획·디자인", "상세페이지"],
+      ko: [
+        "Product Planning",
+        "Package Planning & Design",
+        "Product Detail Page",
+      ],
       en: [
         "Product Planning",
         "Package Planning & Design",
@@ -741,43 +832,9 @@ const PROJECTS = [
       en: "Official goods and sales pages for the idol group VERIVERY's first online fan meeting.",
     },
     thumbs: ["01.jpg", "02.jpg"],
-    images: ["01.jpg", "01-1.jpg", "02.jpg"],
+    images: ["01-1.jpg", "02.jpg"], // 썸네일 01.jpg는 상세에서 제외
   },
-  {
-    slug: "gicb-2015",
-    category: "space",
-    year: "2015",
-    client: {
-      ko: "경기세계도자비엔날레",
-      en: "Gyeonggi International Ceramic Biennale",
-    },
-    title: {
-      ko: "경기세계도자비엔날레 전시 그래픽",
-      en: "GICB 2015 Exhibition Graphics",
-    },
-    role: "Exhibition Graphic Design",
-    scope: {
-      ko: ["전시 공간 그래픽", "홍보물", "사인 디자인"],
-      en: ["Exhibition Graphics", "Promotional Materials", "Signage"],
-    },
-    summary: {
-      ko: "비엔날레 전반의 전시 공간 그래픽과 홍보물, 사인을 디자인했습니다.",
-      en: "Exhibition-space graphics, promotional materials and signage across the biennale.",
-    },
-    thumbs: ["thmb.jpg"], // 목록 썸네일
-    images: [
-      "01.png",
-      "02.png",
-      "03.png",
-      "04.png",
-      "05.png",
-      "06.png",
-      "07.png",
-      "08.png",
-      "09.png",
-      "10.png",
-    ],
-  },
+
   // ▼ 목록에서 숨김 (hidden: true) — 보이게 하려면 hidden 줄을 지우고 위 순서 안으로 옮기세요
   {
     slug: "RRB",
@@ -789,11 +846,11 @@ const PROJECTS = [
     role: "Brand Design",
     scope: {
       ko: [
-        "로고·아이덴티티",
-        "그래픽 시스템",
-        "브랜드북",
-        "패키지·스티커",
-        "온라인 스토어",
+        "Logo & Identity",
+        "Graphic System",
+        "Brand Book",
+        "Package & Sticker",
+        "Online Store",
       ],
       en: [
         "Logo & Identity",
@@ -880,7 +937,7 @@ const PROFILE = {
      - name: **굵게** / 나머지 레귤러
      - groups: 빈 줄로 나뉘는 묶음 (경력 / 학력 / 어학) */
   director: {
-    name: { ko: "**조은희** CEH", en: "**Eunhee Cho** CEH" },
+    name: { ko: "**조은희**", en: "**Eunhee Cho**" },
     groups: [
       {
         ko: ["디자인 크리에이티브 전략, 실행 15년 경력"],
@@ -912,6 +969,8 @@ const PROFILE = {
     ],
   },
 
+  // Capabilities — 우선 숨김 (true로 바꾸면 다시 표시). 내용은 그대로 보관
+  showCapabilities: false,
   capabilities: [
     {
       title: { ko: "컨셉 플랜", en: "Concept Planning" },
@@ -972,8 +1031,8 @@ const PROFILE = {
     },
     {
       year: "2026",
-      ko: "글로벌 디저트 브랜드 KAMAKURA 도산점 총괄 기획·운영",
-      en: "KAMAKURA Dosan (global dessert brand) — planning & operations lead",
+      ko: "글로벌 디저트 브랜드 KAMAKURA 도산점 운영·브랜드 마케팅 총괄",
+      en: "KAMAKURA Dosan (global dessert brand) — store operations & brand marketing lead",
     },
     {
       year: "2025",

@@ -5,3 +5,30 @@ images/healthyjelly/*.mp4
 images/snack/chocola_snack*.jpg
 images/kamakura/thmb2.png
 images/aearo/thmb.jpg
+# 달콤한숲 상세 원본(대용량) — 사이트에는 web/ 폴더의 축소본만 사용
+images/dalcomhan-soop/main.png
+images/dalcomhan-soop/package.jpg
+images/dalcomhan-soop/flavor1.jpg
+images/dalcomhan-soop/flavor2.jpg
+images/dalcomhan-soop/flavor3.jpg
+images/dalcomhan-soop/macaron.jpg
+images/dalcomhan-soop/minipac.jpg
+images/dalcomhan-soop/holiday.png
+images/dalcomhan-soop/holiday1.png
+images/dalcomhan-soop/holiday2.png
+images/dalcomhan-soop/luckyedition.jpg
+# Claude 작업용 폴더 — 사이트에 불필요
+Claude outputs/
+# 카마쿠라 상세 원본(대용량) — 사이트에는 web/ 폴더의 축소본만 사용
+images/kamakura/*.png
+images/kamakura/kinako.jpg
+images/kamakura/IMG＿3446.jpg
+# 두껍봉봉·하이미엘 프로모션 원본 — web/ 축소본 사용
+images/dubgeop-bonbon/jinro_bonbon02.jpg
+images/himiel_promotion/05.png
+images/himiel_promotion/06.jpg
+images/himiel_promotion/08.png
+images/himiel_promotion/no.jpg
+# BHC 고해상도 원본·캡처 (사이트 미사용)
+images/bhc/etc/*.png
+images/bhc/스크린샷*

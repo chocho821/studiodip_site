@@ -32,3 +32,8 @@ images/himiel_promotion/no.jpg
 # BHC 고해상도 원본·캡처 (사이트 미사용)
 images/bhc/etc/*.png
 images/bhc/스크린샷*
+
+# GICB 원본·미사용 (사이트는 web/ 사용)
+images/gicb-2015/*.png
+images/gicb-2015/0[34].jpg
+images/gicb-2015/미사용/

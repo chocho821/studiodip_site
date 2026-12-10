@@ -76,7 +76,7 @@ const PROJECTS = [
         ],
       },
     },
-    thumbs: ["01.jpg", "02.jpg"],
+    thumbs: ["thumb-web/01.jpg", "thumb-web/02.jpg"],
     // 상세페이지 — 피그마(snuggle_page.pdf) 배치
     rows: [
       "01.jpg",
@@ -153,7 +153,7 @@ const PROJECTS = [
         { name: "Hologram Gradation", image: "concept/chip-hologram.webp" },
       ],
     },
-    thumbs: ["thumb.jpg"],
+    thumbs: ["thumb-web/thumb.jpg"],
     // 상세 배치 — 가이드(dalsoop_guide) 기준. 웹용 이미지는 web/ 폴더 (원본은 .gitignore)
     rows: [
       "web/main.jpg",
@@ -219,7 +219,7 @@ const PROJECTS = [
         ],
       },
     },
-    thumbs: ["main.jpg"],
+    thumbs: ["thumb-web/main.jpg"],
     // 상세 배치 — 가이드(kamakura.jpg) 기준. 웹용 이미지는 web/ 폴더 (원본은 .gitignore)
     rows: [
       "web/main.jpg",
@@ -229,7 +229,7 @@ const PROJECTS = [
         space: 80,
         inset: 6, // 위 기모노 이미지와 같은 폭
         text: {
-          title: "Menu R&D",
+          title: "Brand Marketing\nMenu R&D", // \n = 줄바꿈
           body: {
             ko: [
               "아이템의 선정부터 소재의 레이어드와 조합을 직접 구상하였고, 여러번에 걸친 연구개발로 식감과 플레이버를 도출하고, 메뉴의 플레이팅과 연출, 이미지 촬영 등 메뉴 론칭의 전반적인 업무를 수행하였습니다.",
@@ -279,7 +279,7 @@ const PROJECTS = [
       },
     },
     // 썸네일 전용 (목록 화면)
-    thumbs: ["thmb.jpg"],
+    thumbs: ["thumb-web/thmb.jpg"],
     // 상세페이지 전용 — 왼쪽 열 / 오른쪽 열
     columns: [
       ["01.jpg", "02-1.jpg", "03.jpg", "04.jpg"],
@@ -323,8 +323,8 @@ const PROJECTS = [
         ],
       },
     },
-    thumbs: ["thmb.jpg", "etc/03.jpg", "etc/02.jpg"], // 썸네일은 게시 버전 유지 (예전 02·03은 etc/ 폴더로 이동됨) // thmb.jpg = 01.png에서 도로를 줄여 자른 썸네일 전용
-    images: ["01.png", "02.png", "03.jpg", "04.png", "web/05.jpg"], // web/05.jpg = 스크린샷 2025-02-23 (한글 파일명이라 웹용으로 복사)
+    thumbs: ["thumb-web/thmb.jpg", "thumb-web/etc-03.jpg", "thumb-web/etc-02.jpg"], // 썸네일은 게시 버전 유지 (예전 02·03은 etc/ 폴더로 이동됨) // thmb.jpg = 01.png에서 도로를 줄여 자른 썸네일 전용
+    images: ["web/01.jpg", "web/02.jpg", "web/03.jpg", "web/04.jpg", "web/05.jpg"], // web/05.jpg = 스크린샷 2025-02-23 (한글 파일명이라 웹용으로 복사)
   },
   {
     slug: "dubgeop-bonbon",
@@ -344,10 +344,10 @@ const PROJECTS = [
       ko: "하이트진로의 두꺼비 캐릭터를 명화로 패러디하고 식용 프린팅으로 구현한 봉봉 초콜릿. 루브르 박물관을 비튼 '진-로브르'를 컨셉으로 기획했습니다.",
       en: "Bonbon chocolates printed with famous-painting parodies of HiteJinro's toad character, conceived as 'Jin-louvre', a play on the Louvre.",
     },
-    thumbs: ["thumb.jpg"],
+    thumbs: ["thumb-web/thumb.jpg"],
     images: [],
     // 상세페이지(세로로 긴 이미지, 3000px씩 4조각으로 이어 붙임) — 원본 폭 694px이라 좌우 여백을 두고 표시
-    rows: [{ stack: ["web/bonbon-01.jpg", "web/bonbon-02.jpg", "web/bonbon-03.jpg", "web/bonbon-04.jpg"], inset: 32 }],
+    rows: [{ stack: ["web/bonbon-01.jpg", "web/bonbon-02.jpg", "web/bonbon-03.jpg", "web/bonbon-04.jpg"], inset: 27 }],
   },
   // TODO: 임시 등록 — 내용 채우기
   {
@@ -365,7 +365,7 @@ const PROJECTS = [
       ko: "글로벌 스킨케어 브랜드 더말로지카와 패브릭 에이전시 소곤소곤의 콜라보레이션 프로젝트로, 촬영 연출과 상품 페이지 디자인을 담당했습니다.",
       en: "A collaboration between the global skincare brand Dermalogica and the fabric agency sogonsogon, for which I handled photo direction and product page design.",
     },
-    thumbs: ["01.jpg", "02.jpg", "03.jpg"],
+    thumbs: ["thumb-web/01.jpg", "thumb-web/02.jpg", "thumb-web/03.jpg"],
     images: ["01.jpg", "02.jpg", "03.jpg", "04.mp4"],
   },
   {
@@ -383,7 +383,7 @@ const PROJECTS = [
       ko: "디저트 부티크 하이미엘의 시즌별 프로모션을 기획했습니다. 발렌타인데이와 크리스마스 등 시즌 테마에 맞춘 마카롱 패키지를 개발하고, 프로모션 비주얼 제작부터 컨셉 촬영 연출까지 총괄했습니다.",
       en: "I planned seasonal promotions for the dessert boutique HIMIEL. I developed macaron packaging themed for occasions such as Valentine's Day and Christmas, and oversaw everything from promotional visuals to concept photography.",
     },
-    thumbs: ["02.jpg"], // 목록 썸네일
+    thumbs: ["thumb-web/02.jpg"], // 목록 썸네일
     images: ["01.jpg", "02.jpg", "03.jpg", "04.jpg", "web/05.jpg", "web/06.jpg", "07.jpg", "web/08.jpg"], // 번호 순서. 05·06·08은 web/ 축소본, no.jpg는 사용 안 함
   },
   {
@@ -404,7 +404,7 @@ const PROJECTS = [
       ko: "꿀을 컨셉으로 한 디저트 부티크 하이미엘의 브랜드 개발을 담당했습니다. 벌집의 육각 구조를 패키지 지기구조로 풀어내고, 3D 프린팅으로 전용 몰드를 제작해 슈가 반죽·초콜릿·식용 프린팅을 활용한 마카롱 가니쉬를 개발했습니다. 시즈널 패키지 기획부터 컨셉 촬영 연출까지 브랜드의 비주얼 전반을 총괄했습니다.",
       en: "I led brand development for HIMIEL, a honey-themed dessert boutique. I translated the hexagonal structure of a honeycomb into the packaging's paper structure and created custom molds with 3D printing to develop macaron garnishes made with sugar paste, chocolate and edible printing. I also oversaw the brand's overall visuals, from seasonal packaging to concept photography.",
     },
-    thumbs: ["01.jpg", "03.jpg", "04.jpg"],
+    thumbs: ["thumb-web/01.jpg", "thumb-web/03.jpg", "thumb-web/04.jpg"],
     images: [
       "01.jpg",
       "02.png",
@@ -421,17 +421,17 @@ const PROJECTS = [
     category: "product",
     year: "2025",
     client: { ko: "UNILEVER", en: "UNILEVER" },
-    title: { ko: "Dove photo directing", en: "Dove photo directing" },
-    role: "Visual Design",
+    title: { ko: "Dove Promotion Visuals", en: "Dove Promotion Visuals" },
+    role: "Art & Photo Direction",
     scope: {
-      ko: ["Promotion Visual", "Photo Art Direction"],
-      en: ["Promotion Visual", "Photo Art Direction"],
+      ko: ["Visual Concept Development", "Product Styling", "Promotion Visual Design"],
+      en: ["Visual Concept Development", "Product Styling", "Promotion Visual Design"],
     },
     summary: {
-      ko: "도브 데오도란트와 바디 스크럽의 온라인 프로모션 비주얼과 제품 연출 이미지.",
-      en: "Online promotion visuals and styled product images for Dove deodorant and body scrub.",
+      ko: "유니레버의 대표 퍼스널 케어 브랜드 도브의 데오드란트와 바디 스크럽을 위한 온라인 프로모션 비주얼 기획 및 촬영 연출을 진행하였습니다.",
+      en: "Developed online promotional visuals and directed photography for deodorant and body scrub products from Dove, one of Unilever’s leading personal care brands.",
     },
-    thumbs: ["01.jpg", "03.jpg", "02.jpg"],
+    thumbs: ["thumb-web/01.jpg", "thumb-web/03.jpg", "thumb-web/02.jpg"],
     images: ["01.jpg", "02.jpg", "03.jpg", "04.jpg"],
   },
   {
@@ -466,7 +466,7 @@ const PROJECTS = [
         ],
       },
     },
-    thumbs: ["thmb03.jpg"], // 목록 썸네일
+    thumbs: ["thumb-web/thmb03.jpg"], // 목록 썸네일
     // 상세페이지 — 피그마(scout_page.pdf) 배치. figma-*.jpg는 PDF에서 섹션별로 잘라낸 이미지
     rowGap: 0,
     rows: [
@@ -537,7 +537,7 @@ const PROJECTS = [
       },
     },
     // 썸네일 전용 (목록 화면) — 기존 섬네일 이미지
-    thumbs: ["thmb.jpg"],
+    thumbs: ["thumb-web/thmb.jpg"],
     // 상세페이지 — 피그마(nexis_page.pdf) 순서대로 1열
     images: ["01.jpg", "02.jpg", "03.jpg", "04.jpg", "05.jpg", "06.jpg"],
   },
@@ -566,7 +566,7 @@ const PROJECTS = [
       },
     },
     // 썸네일 전용 (목록 화면)
-    thumbs: ["thmb.png"],
+    thumbs: ["thumb-web/thmb.jpg"],
     // 상세: 맨 위 3종 목업 → 3열(제품별 상세) · 모바일은 탭 · 처음엔 접힌 상태
     colLabels: ["Hyalgen Jelly", "Aloe Jelly", "Lacto-Biome"],
     colGap: 0,
@@ -643,7 +643,7 @@ const PROJECTS = [
         ],
       },
     },
-    thumbs: ["thmb-web.jpg"], // 목록 썸네일 (thmb.jpg 3000px 원본을 1600px로 줄인 웹용)
+    thumbs: ["thumb-web/thmb-web.jpg"], // 목록 썸네일 (thmb.jpg 3000px 원본을 1600px로 줄인 웹용)
     // 상세페이지 — 피그마(aearo_page.pdf) 배치: 왼쪽 02·03 / 오른쪽 04
     columns: [["02.jpg", "03.jpg"], ["04.jpg"]],
     images: ["01.png", "02.jpg", "03.jpg", "04.jpg"],
@@ -676,7 +676,7 @@ const PROJECTS = [
       ko: "뮤지컬 모차르트의 10주년 기념 굿즈 프로젝트로, CJ ENM과 네오위즈가 공동 개발한 '모잉'과 협업하여 증강현실(AR)을 적용한 포토카드 & 티켓 세트의 기획과 디자인, 제작을 진행했습니다.",
       en: "A 10th-anniversary merchandise project for the musical Mozart! In collaboration with 'Moing', co-developed by CJ ENM and Neowiz, I handled the planning, design and production of an AR-enabled photo card & ticket set.",
     },
-    thumbs: ["01.jpg", "02.jpg"],
+    thumbs: ["thumb-web/01.jpg", "thumb-web/02.jpg"],
     images: ["02.jpg"], // 01.jpg(로고)는 썸네일 전용
   },
   {
@@ -704,7 +704,7 @@ const PROJECTS = [
       },
     },
     // 썸네일 전용 (목록 화면)
-    thumbs: ["thmb.jpg"],
+    thumbs: ["thumb-web/thmb.jpg"],
     // 상세: 긴 상세페이지 1개를 3열로 나눠 배치 (왼쪽 → 가운데 → 오른쪽 순서) · 처음엔 접힌 상태
     // 3열 = 상세페이지 순서대로 ①인트로·KEY POINT ②01 착한 탄·단·당(그래프 GIF 포함) ③02 퍼핑기법~04 3無원칙
     // (chocola_snack4: 추천·INFORMATION 부분은 제외)
@@ -743,8 +743,13 @@ const PROJECTS = [
       ko: "화담숲을 대표하는 아기단풍과 숲의 꽃·동물을 테마로 개발한 버터쿠키와 틴 케이스 패키지.",
       en: "Butter cookies and tin packaging themed on Hwadam Forest's signature baby maple leaves and its flowers and animals.",
     },
-    thumbs: ["01.jpg", "02.jpg"],
-    images: ["01.jpg", "02.jpg", "03.jpg", "04.jpg", "05.jpg", "06.jpg"],
+    thumbs: ["thumb-web/01.jpg", "thumb-web/02.jpg"],
+    images: ["web/01.jpg", "web/02.jpg", "web/03.jpg", "web/04.jpg", "web/05.jpg", "web/06.jpg", "web/07.jpg"],
+    rowGap: 0, // 이미지 사이 간격 없이
+    rows: [
+      { stack: ["web/01.jpg", "web/02.jpg", "web/03.jpg"] },
+      { cols: [{ stack: ["web/04.jpg", "web/05.jpg"], bg: "#000", inset: 15 }, { stack: ["web/06.jpg", "web/07.jpg"] }] },
+    ],
   },
   {
     slug: "gicb-2015",
@@ -758,28 +763,24 @@ const PROJECTS = [
       ko: "경기세계도자비엔날레 전시 그래픽",
       en: "GICB 2015 Exhibition Graphics",
     },
-    role: "Exhibition Graphic Design",
+    role: "Exhibition Graphic Designer",
     scope: {
-      ko: ["Exhibition Graphics", "Promotional Materials", "Signage"],
-      en: ["Exhibition Graphics", "Promotional Materials", "Signage"],
+      ko: ["Exhibition Graphic Design", "Signage Design", "Promotional Graphic Design"],
+      en: ["Exhibition Graphic Design", "Signage Design", "Promotional Graphic Design"],
     },
     summary: {
-      ko: "비엔날레 전반의 전시 공간 그래픽과 홍보물, 사인을 디자인했습니다.",
-      en: "Exhibition-space graphics, promotional materials and signage across the biennale.",
+      ko: "2015 경기세계도자비엔날레의 시각 아이덴티티를 기반으로 전시 공간 그래픽과 사이니지, 홍보물을 디자인하였습니다. 비엔날레의 그래픽 모티브와 컬러를 공간의 특성과 관람 동선에 맞춰 전개하여 일관된 전시 환경을 구현했습니다.",
+      en: "Developed exhibition graphics, signage, and promotional materials for GICB 2015, extending its visual identity across exhibition spaces to create a cohesive visitor experience.",
     },
-    thumbs: ["thmb.jpg"], // 목록 썸네일
-    images: ["01.png", "02.png", "04.png", "03.png", "05.png", "06.png", "07.png", "09.png", "10.png"],
-    // 상세 배치 — 02(수렴과 확산 공모전)는 작게, 03·04 순서 바꿈, 08(복도·벽면) 제외
+    thumbs: ["thumb-web/thmb.jpg"], // 목록 썸네일
+    images: ["web/01.jpg", "web/02.jpg", "web/03.jpg", "web/04.jpg", "web/05.jpg", "web/06.jpg", "web/07.jpg", "web/08.jpg", "web/09.jpg", "web/10.jpg", "web/11.jpg", "web/12.jpg"],
+    // 상세 배치 — GICB_layout.pdf 기준 (03·04 배너는 따로 나란히)
     rows: [
-      "01.png",
-      { cols: ["02.png"], inset: 30 },
-      "04.png",
-      "03.png",
-      "05.png",
-      "06.png",
-      "07.png",
-      "09.png",
-      "10.png",
+      { stack: ["web/01.jpg", "web/02.jpg"] }, // 간격 없이 이어 붙이기
+      { cols: [{ side: ["web/03.jpg", "web/04.jpg"] }, { stack: ["web/05.jpg", "web/06.jpg"] }], fr: [0.56, 1], gap: 9, inset: 8.5, space: 80 },
+      { cols: ["web/07.jpg", "web/08.jpg"], ratio: 1.68, inset: 8.5, space: 100 },
+      { cols: ["web/09.jpg", "web/10.jpg"], ratio: 1.68, inset: 8.5 },
+      { cols: ["web/11.jpg", "web/12.jpg"], ratio: 1.68, inset: 8.5 },
     ],
   },  {
     slug: "vixx",
@@ -831,7 +832,7 @@ const PROJECTS = [
       ko: "아이돌 그룹 베리베리의 첫 온라인 팬미팅 공식 굿즈 개발과 판매 페이지 디자인.",
       en: "Official goods and sales pages for the idol group VERIVERY's first online fan meeting.",
     },
-    thumbs: ["01.jpg", "02.jpg"],
+    thumbs: ["thumb-web/01.jpg", "thumb-web/02.jpg"],
     images: ["01-1.jpg", "02.jpg"], // 썸네일 01.jpg는 상세에서 제외
   },
 

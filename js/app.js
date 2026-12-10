@@ -245,7 +245,9 @@
   // 상세 이미지: 기본 1열(가로폭 가득) / layout: "2" 이면 2열(좌우 번갈아 쌓기)
   function galleryHTML(p) {
     const media = (f, n) =>
-      f && typeof f === "object" ? overlayMedia(f, n) : `<figure>${isVideo(f) ? `<video src="${img(p, f)}" muted autoplay loop playsinline preload="metadata" aria-label="${esc(tx(p.title))} ${n + 1}"></video>` : `<img src="${img(p, f)}" alt="${esc(tx(p.title))} ${n + 1}" loading="${n < 3 ? "eager" : "lazy"}">`}</figure>`;
+      f && f.stack ? `<div class="grp-stack${f.bg ? " is-spread" : ""}" style="${f.bg ? `background:${f.bg};` : ""}${f.inset ? `padding-inline:${f.inset}%;` : ""}">${f.stack.map((s, i) => media(s, n + i)).join("")}</div>` // 칸 안에서 위아래로 이어 붙이기: { stack: [a, b] } / bg를 주면 배경색 위에 고르게 배치, inset = 좌우 여백 %
+      : f && f.side ? `<div class="grp-side">${f.side.map((s, i) => media(s, n + i)).join("")}</div>` // 칸 안에서 좌우로 나란히(약간 간격): { side: [a, b] }
+      : f && typeof f === "object" ? overlayMedia(f, n) : `<figure>${isVideo(f) ? `<video src="${img(p, f)}" muted autoplay loop playsinline preload="metadata" aria-label="${esc(tx(p.title))} ${n + 1}"></video>` : `<img src="${img(p, f)}" alt="${esc(tx(p.title))} ${n + 1}" loading="${n < 3 ? "eager" : "lazy"}">`}</figure>`;
     // 이미지 위 일부 영역에 영상 겹치기: { src, video, size: [이미지 폭, 높이], box: [x, y, 폭, 높이] } (px)
     function overlayMedia(f, n) {
       const [W, H] = f.size;
@@ -280,6 +282,7 @@
             row.inset ? `--inset:${row.inset === true ? 6.25 : row.inset}%;` : "",
             row.pad ? `--pad:${row.pad}%;` : "",
             row.ratio ? `--ratio:${row.ratio};` : "",
+            row.gap != null ? `column-gap:${row.gap}%;` : "", // 좌우 칸 사이 간격 (%)
             row.fr ? `grid-template-columns:${row.fr.map((f) => `minmax(0,${f}fr)`).join(" ")};` : "",
             space,
           ].join("");

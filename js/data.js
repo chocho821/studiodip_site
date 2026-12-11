@@ -116,8 +116,16 @@ const PROJECTS = [
       en: ["Brand Concept & Identity Development", "Package Planning & Design", "Seasonal Campaign Planning", "Photo Art Direction", "E-commerce Operations & Store Management"],
     },
     summary: {
-      ko: "‘몽환의 숲’을 콘셉트로 한 온라인 디저트 브랜드 달콤한 숲의 브랜드 구축, 비주얼 디렉팅, 스토어 운영 전반을 맡았습니다.",
-      en: "I led brand development and visual direction for Dalcomhan Soop, an online dessert brand inspired by a dreamlike forest, and oversaw store operations.",
+      ko: [
+        "‘몽환의 숲’을 콘셉트로 한 온라인 디저트 브랜드 달콤한숲의 브랜드 구축, 비주얼 디렉션 및 스토어 운영 전반을 담당했습니다.",
+        "브랜드 콘셉트와 비주얼 아이덴티티를 개발하고, 숲을 상징하는 삼각형을 모티브로 패키지 구조를 설계했습니다. 시즌별 한정 에디션의 상품 구성과 패키지 기획, 촬영 연출까지 총괄했습니다.",
+        "카카오톡 선물하기에서 최상위 노출을 기록했으며, 채널 담당팀으로부터 지속적으로 긍정적인 평가를 받으며 후속 상품에 대한 기대감을 형성했습니다.",
+      ],
+      en: [
+        "I led brand development, visual direction, and store operations for Dalcomhan Soop, an online dessert brand inspired by a dreamlike forest.",
+        "I developed the brand concept and visual identity, designing the packaging structure around a triangular motif representing the forest. I also oversaw seasonal limited editions, from product assortment and packaging development to photography direction.",
+        "The brand secured top-tier placement on KakaoTalk Gift and consistently received positive feedback from the platform’s team, with strong interest in future product releases.",
+      ],
     },
     intro: {
       kicker: "Brand Development",
@@ -127,8 +135,16 @@ const PROJECTS = [
         en: ["Brand Building & Development", "E-commerce Operations & Store Management", "Visual Direction & Design", "Product Photography Direction"],
       },
       body: {
-        ko: ["‘몽환의 숲’을 콘셉트로 한 온라인 디저트 브랜드 달콤한 숲의 브랜드 구축, 비주얼 디렉팅, 스토어 운영 전반을 맡았습니다.", "브랜드 콘셉트와 비주얼 아이덴티티를 개발하고, 숲을 상징하는 삼각형을 모티브로 패키지 구조를 설계했습니다. 시즌별 프로모션에서는 한정 에디션을 기획하고, 토퍼와 콤비네이션 패키지 등 제품 구성부터 촬영 연출까지 담당했습니다."],
-        en: ["I led brand development and visual direction for Dalcomhan Soop, an online dessert brand inspired by a dreamlike forest, and oversaw store operations.", "I developed the brand concept and visual identity and designed the packaging structure around a triangular motif that represents the forest. For seasonal promotions, I planned limited editions, developed toppers and packaging for assorted sets, and directed product photography."],
+        ko: [
+          "‘몽환의 숲’을 콘셉트로 한 온라인 디저트 브랜드 달콤한숲의 브랜드 구축, 비주얼 디렉션 및 스토어 운영 전반을 담당했습니다.",
+          "브랜드 콘셉트와 비주얼 아이덴티티를 개발하고, 숲을 상징하는 삼각형을 모티브로 패키지 구조를 설계했습니다. 시즌별 한정 에디션의 상품 구성과 패키지 기획, 촬영 연출까지 총괄했습니다.",
+          "카카오톡 선물하기에서 최상위 노출을 기록했으며, 채널 담당팀으로부터 지속적으로 긍정적인 평가를 받으며 후속 상품에 대한 기대감을 형성했습니다.",
+        ],
+        en: [
+          "I led brand development, visual direction, and store operations for Dalcomhan Soop, an online dessert brand inspired by a dreamlike forest.",
+          "I developed the brand concept and visual identity, designing the packaging structure around a triangular motif representing the forest. I also oversaw seasonal limited editions, from product assortment and packaging development to photography direction.",
+          "The brand secured top-tier placement on KakaoTalk Gift and consistently received positive feedback from the platform’s team, with strong interest in future product releases.",
+        ],
       },
     },
     // 브랜드 컨셉 섹션 — 정보 표와 상세 이미지 사이에 표시 (파일은 images/dalcomhan-soop/concept/)
@@ -391,8 +407,14 @@ const PROJECTS = [
       en: ["Seasonal Campaign Planning", "Package Planning & Design", "Photo Art Direction", "Promotional Visual Design", "Production Management"],
     },
     summary: {
-      ko: "디저트 부티크 하이미엘의 시즌 캠페인을 기획하고 비주얼 전반을 총괄했습니다. 밸런타인데이와 크리스마스 등 시즌별 콘셉트를 바탕으로 마카롱 패키지의 기획과 디자인, 제작을 진행했습니다. 프로모션 이미지와 촬영 연출까지 하나의 콘셉트로 전개하여 시즌마다 차별화된 브랜드 경험을 제안했습니다.",
-      en: "I led the seasonal campaigns for HIMIEL, a dessert boutique, overseeing their creative concepts and visual direction. I planned, designed, and managed the production of macaron packaging for occasions such as Valentine’s Day and Christmas. Each seasonal concept was extended across promotional imagery and photography to create a distinctive brand experience.",
+      ko: [
+        "디저트 부티크 하이미엘의 시즌별 캠페인 기획과 비주얼 전반을 총괄했습니다. 밸런타인데이와 크리스마스 등 시즌별 콘셉트에 맞춰 마카롱 상품 구성과 패키지 기획·디자인, 제작을 진행하고, 촬영 연출과 프로모션 콘텐츠까지 일관된 콘셉트로 전개했습니다.",
+        "시즌 한정 상품은 카카오톡 선물하기에서 최상위 노출을 기록했으며, 차별화된 상품 기획과 디자인에 대해 채널 담당팀으로부터 높은 평가를 받았습니다. 새로운 시즌 캠페인에 대한 지속적인 기대와 관심을 이끌어냈습니다.",
+      ],
+      en: [
+        "I led the seasonal campaigns and visual direction for HIMIEL, a dessert boutique. For occasions such as Valentine’s Day and Christmas, I developed macaron assortments, planned and designed the packaging, and oversaw production, extending each seasonal concept across photography and promotional content.",
+        "The seasonal collections achieved top-tier placement on KakaoTalk Gift, earning positive recognition from the platform’s team for their distinctive product concepts and design, as well as continued anticipation for upcoming campaigns.",
+      ],
     },
     thumbs: ["thumb-web/02.jpg"], // 목록 썸네일
     images: ["01.jpg", "02.jpg", "03.jpg", "04.jpg", "web/05.jpg", "web/06.jpg", "07.jpg", "web/08.jpg"], // 번호 순서. 05·06·08은 web/ 축소본, no.jpg는 사용 안 함

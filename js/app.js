@@ -106,7 +106,7 @@
   const tx = (o) => (o && typeof o === "object" ? (o[lang] ?? (lang === "ja" ? o.en : undefined) ?? o.ko) : o) || "";
   const img = (p, f) => `images/${p.slug}/${f}`;
   const isVideo = (f) => /\.(mp4|webm|mov)$/i.test(f);
-  const catName = (id) => tx(CATEGORIES.find((c) => c.id === id));
+  const catName = (id) => { const c = CATEGORIES.find((c) => c.id === id); return c ? tx(c) : ""; };
   const esc = (s) =>
     String(s).replace(
       /[&<>"]/g,
@@ -138,7 +138,7 @@
   function inCat(p, id) {
     if (id === "all") return true;
     if (id === "highlights") return !!p.highlight;
-    return p.category === id;
+    return [].concat(p.category || []).includes(id); // 여러 카테고리 가능
   }
 
   function renderWork() {
@@ -415,7 +415,7 @@
       <section class="wrap is-figma">
         <div class="detail-bar">
           <a class="back" href="#work" aria-label="${t("back")}">←</a>
-          <span class="eyebrow">${t("work")} / ${esc(catName(p.category))}</span>
+          <span class="eyebrow">${t("work")}${catName([].concat(p.category || [])[0]) ? ` / ${esc(catName([].concat(p.category || [])[0]))}` : ""}</span>
         </div>
         ${introHTML(p)}
         ${projectFactsHTML(p)}

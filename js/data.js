@@ -28,11 +28,13 @@ const SITE = {
 const CATEGORIES = [
   { id: "all", ko: "All", en: "All" },
   { id: "highlights", ko: "Highlights", en: "Highlights" },
-  { id: "branding", ko: "Branding", en: "Branding" },
-  { id: "product", ko: "Product", en: "Product" },
-  { id: "goods", ko: "Goods", en: "Goods" },
-  { id: "space", ko: "Event & Exhibition", en: "Event & Exhibition" },
+  { id: "brand", ko: "Brand Development", en: "Brand Development" },
+  { id: "product", ko: "Product & Packaging", en: "Product & Packaging" },
+  { id: "ecommerce", ko: "E-commerce Content", en: "E-commerce Content" },
+  { id: "campaign", ko: "Campaign & Art Direction", en: "Campaign & Art Direction" },
+  { id: "exhibition", ko: "Exhibition & Signage", en: "Exhibition & Signage" },
 ];
+// 프로젝트의 category: 카테고리 id 배열 (여러 개 가능, 첫 번째가 상세 상단에 표시). [] = All에서만 노출
 
 /* 작업물
    - images: 첫 번째 이미지가 상세 대표 이미지
@@ -51,7 +53,7 @@ const CATEGORIES = [
 const PROJECTS = [
   {
     slug: "snuggle-sparkle",
-    category: "product",
+    category: ["product", "ecommerce"],
     year: "2026",
     client: { ko: "UNILEVER", en: "UNILEVER" },
     title: { ko: "Snuggle Sparkle Plus", en: "Snuggle Sparkle Plus" },
@@ -98,7 +100,7 @@ const PROJECTS = [
   },
   {
     slug: "dalcomhan-soop",
-    category: "branding",
+    category: ["brand", "product"],
     year: "2021–2022",
     client: { ko: "Dalcomhan Soop", en: "Dalcomhan Soop" },
     title: { ko: "Dalcomhan Soop", en: "Dalcomhan Soop" },
@@ -189,7 +191,7 @@ const PROJECTS = [
   },
   {
     slug: "kamakura",
-    category: "branding",
+    category: ["brand", "campaign"],
     year: "2026",
     clientLabel: "Brand",
     client: { ko: "KAMAKURA KOREA (In-house)", en: "KAMAKURA KOREA (In-house)" },
@@ -253,7 +255,7 @@ const PROJECTS = [
   {
     slug: "dermalogica",
     layout: "2",
-    category: "product",
+    category: ["ecommerce"],
     year: "2025",
     client: { ko: "UNILEVER", en: "UNILEVER" },
     title: { ko: "Dermalogica", en: "Dermalogica" },
@@ -289,7 +291,7 @@ const PROJECTS = [
   },
   {
     slug: "bhc",
-    category: "branding",
+    category: ["brand"],
     year: "2013",
     clientLabel: "Brand", // 정보 표의 CLIENT 대신 BRAND로 표시
     client: { ko: "BHC (In-house)", en: "BHC (In-house)" },
@@ -328,7 +330,7 @@ const PROJECTS = [
   },
   {
     slug: "dubgeop-bonbon",
-    category: "product",
+    category: ["brand", "product", "ecommerce"],
     year: "2023",
     client: { ko: "HiteJinro", en: "HiteJinro" },
     title: {
@@ -345,14 +347,14 @@ const PROJECTS = [
       en: "Bonbon chocolates printed with famous-painting parodies of HiteJinro's toad character, conceived as 'Jin-louvre', a play on the Louvre.",
     },
     thumbs: ["thumb-web/thumb.jpg"],
-    images: [],
+    images: ["web/bonbon-left.jpg", "web/bonbon-right.jpg"],
     // 상세페이지(세로로 긴 이미지, 3000px씩 4조각으로 이어 붙임) — 원본 폭 694px이라 좌우 여백을 두고 표시
-    rows: [{ stack: ["web/bonbon-01.jpg", "web/bonbon-02.jpg", "web/bonbon-03.jpg", "web/bonbon-04.jpg"], inset: 27 }],
+    columns: [["web/bonbon-left.jpg"], ["web/bonbon-right.jpg"]], // 더말로지카처럼 2열로 페이지 폭 채움 (긴 상세페이지를 섹션 경계에서 둘로 나눔)
   },
   // TODO: 임시 등록 — 내용 채우기
   {
     slug: "sogonsogon",
-    category: "product", // TODO: branding / product / goods / space
+    category: ["ecommerce"],
     year: "2025",
     client: { ko: "UNILEVER", en: "UNILEVER" },
     title: { ko: "Dermalogica x sogonsogon", en: "Dermalogica x sogonsogon" },
@@ -370,7 +372,7 @@ const PROJECTS = [
   },
   {
     slug: "himiel_promotion",
-    category: "branding",
+    category: ["ecommerce", "campaign"],
     year: "2021–2022",
     client: { ko: "HIMIEL", en: "HIMIEL" },
     title: { ko: "HIMIEL Seasonal Promotion", en: "HIMIEL Seasonal Promotion" },
@@ -388,7 +390,7 @@ const PROJECTS = [
   },
   {
     slug: "himiel",
-    category: "branding",
+    category: ["brand", "product"],
     year: "2021–2022",
     client: { ko: "HIMIEL", en: "HIMIEL" },
     title: {
@@ -418,7 +420,7 @@ const PROJECTS = [
   },
   {
     slug: "dove",
-    category: "product",
+    category: ["campaign"],
     year: "2025",
     client: { ko: "UNILEVER", en: "UNILEVER" },
     title: { ko: "Dove Promotion Visuals", en: "Dove Promotion Visuals" },
@@ -436,7 +438,7 @@ const PROJECTS = [
   },
   {
     slug: "jamboree",
-    category: "space",
+    category: ["exhibition"],
     year: "2023",
     client: {
       ko: "25th World Scout Jamboree Organizing Committee",
@@ -511,7 +513,7 @@ const PROJECTS = [
   },
   {
     slug: "nexis-design-group",
-    category: "branding",
+    category: [],
     year: "2026",
     client: { ko: "Nexis design group", en: "Nexis design group" },
     title: { ko: "klant", en: "klant" },
@@ -543,7 +545,7 @@ const PROJECTS = [
   },
   {
     slug: "healthyjelly",
-    category: "product",
+    category: ["ecommerce"],
     year: "2024",
     client: { ko: "BLESSING LAB+", en: "BLESSING LAB+" },
     title: { ko: "Blessing Lab+ Healthy Jelly", en: "Blessing Lab+ Healthy Jelly" },
@@ -618,7 +620,7 @@ const PROJECTS = [
   {
     slug: "aearo",
     layout: "2",
-    category: "product",
+    category: ["ecommerce"],
     year: "2024",
     client: { ko: "The El group", en: "The El group" },
     title: { ko: "Aearo", en: "Aearo" },
@@ -650,7 +652,7 @@ const PROJECTS = [
   },
   {
     slug: "mozart-10th",
-    category: "goods",
+    category: ["product", "ecommerce"],
     year: "2020",
     client: { ko: "EMK Musical Company", en: "EMK Musical Company" },
     title: {
@@ -681,7 +683,7 @@ const PROJECTS = [
   },
   {
     slug: "snack",
-    category: "product",
+    category: ["ecommerce"],
     year: "",
     client: { ko: "BLESSING LAB+", en: "BLESSING LAB+" },
     title: { ko: "Chocolate Rice Snack", en: "Chocolate Rice Snack" },
@@ -719,7 +721,7 @@ const PROJECTS = [
   },
   {
     slug: "seed-green",
-    category: "product",
+    category: ["product"],
     year: "2023",
     client: { ko: "Hwadam Forest, Konjiam Resort", en: "Hwadam Forest, Konjiam Resort" },
     title: {
@@ -753,7 +755,7 @@ const PROJECTS = [
   },
   {
     slug: "gicb-2015",
-    category: "space",
+    category: ["exhibition"],
     year: "2015",
     client: {
       ko: "Gyeonggi International Ceramic Biennale",
@@ -785,7 +787,7 @@ const PROJECTS = [
   },  {
     slug: "vixx",
     hidden: true, // 2026-12-10 우선 숨김
-    category: "goods",
+    category: ["product"],
     year: "",
     client: { ko: "VIXX Hyuk", en: "VIXX Hyuk" },
     title: { ko: "빅스 혁 시즈널 굿즈", en: "VIXX Hyuk Seasonal Goods" },
@@ -811,7 +813,7 @@ const PROJECTS = [
   },
   {
     slug: "verivery",
-    category: "goods",
+    category: ["product", "ecommerce"],
     year: "2020",
     client: { ko: "Jellyfish Entertainment", en: "Jellyfish Entertainment" },
     title: { ko: "베리베리 팬미팅 굿즈", en: "VERIVERY Fan Meeting Goods" },
@@ -840,7 +842,7 @@ const PROJECTS = [
   {
     slug: "RRB",
     hidden: true,
-    category: "branding",
+    category: ["brand"],
     year: "2023",
     client: { ko: "RRB", en: "RRB" },
     title: { ko: "RRB", en: "RRB" },
@@ -882,7 +884,7 @@ const PROJECTS = [
   {
     slug: "bestair",
     hidden: true,
-    category: "product", // TODO: branding / product / goods / space
+    category: ["product"], // TODO: branding / product / goods / space
     year: "",
     client: { ko: "", en: "" },
     title: { ko: "Bestair", en: "Bestair" },
@@ -906,7 +908,7 @@ const PROJECTS = [
   {
     slug: "ponz",
     hidden: true,
-    category: "product", // TODO: branding / product / goods / space
+    category: ["product"], // TODO: branding / product / goods / space
     year: "",
     client: { ko: "", en: "" },
     title: { ko: "Ponz", en: "Ponz" },
@@ -920,7 +922,7 @@ const PROJECTS = [
   {
     slug: "willys",
     hidden: true,
-    category: "product", // TODO: branding / product / goods / space
+    category: ["product"], // TODO: branding / product / goods / space
     year: "",
     client: { ko: "", en: "" },
     title: { ko: "Willys", en: "Willys" },

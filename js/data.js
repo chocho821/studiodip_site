@@ -53,14 +53,15 @@ const CATEGORIES = [
 const PROJECTS = [
   {
     slug: "snuggle-sparkle",
+    card: { name: "SNUGGLE : SPARKLE PLUS", sub: "UNILEVER" }, // 목록 섬네일 아래 제목(굵게)·서브제목 (모든 언어 공통)
     category: ["product", "ecommerce"],
     year: "2026",
     client: { ko: "UNILEVER", en: "UNILEVER" },
     title: { ko: "Snuggle Sparkle Plus", en: "Snuggle Sparkle Plus" },
-    role: "Key Visual Directing, Graphic Design",
+    role: "Design Renewal Lead",
     scope: {
-      ko: ["Key Visual Plan & Artwork"],
-      en: ["Key Visual Plan & Artwork"],
+      ko: ["Visual Concept Development", "Label Design Renewal", "Packaging Design Rollout"],
+      en: ["Visual Concept Development", "Label Design Renewal", "Packaging Design Rollout"],
     },
     summary: {
       ko: "섬유유연제 스너글 스파클플러스의 패키지 디자인 리뉴얼을 총괄했습니다.",
@@ -100,17 +101,19 @@ const PROJECTS = [
   },
   {
     slug: "dalcomhan-soop",
+    card: { name: "DALCOMHAN SOOP", sub: "The Lolly Collective (In-house)" }, // 목록 섬네일 아래 제목(굵게)·서브제목 (모든 언어 공통)
     category: ["brand", "product"],
     year: "2021–2022",
-    client: { ko: "Dalcomhan Soop", en: "Dalcomhan Soop" },
+    clientLabel: "Brand", // 정보 표의 CLIENT 대신 BRAND로 표시
+    client: { ko: "Dalcomhan Soop (In-house)", en: "Dalcomhan Soop (In-house)" },
     title: { ko: "Dalcomhan Soop", en: "Dalcomhan Soop" },
     role: "Brand Lead & Creative Director",
 
     //  role: "Brand Look Development, Brand Concept and Graphic Design, Package Planning and design, Promotion planning, Photo Direction ",
 
     scope: {
-      ko: ["Brand Building & Development", "E-commerce Operations & Store Management", "Visual Direction & Design", "Product Photography Direction"],
-      en: ["Brand Building & Development", "E-commerce Operations & Store Management", "Visual Direction & Design", "Product Photography Direction"],
+      ko: ["Brand Concept & Identity Development", "Package Planning & Design", "Seasonal Campaign Planning", "Photo Art Direction", "E-commerce Operations & Store Management"],
+      en: ["Brand Concept & Identity Development", "Package Planning & Design", "Seasonal Campaign Planning", "Photo Art Direction", "E-commerce Operations & Store Management"],
     },
     summary: {
       ko: "‘몽환의 숲’을 콘셉트로 한 온라인 디저트 브랜드 달콤한 숲의 브랜드 구축, 비주얼 디렉팅, 스토어 운영 전반을 맡았습니다.",
@@ -191,6 +194,7 @@ const PROJECTS = [
   },
   {
     slug: "kamakura",
+    card: { name: "KAMAKURA DOSAN", sub: "KAMAKURA KOREA (In-house)" }, // 목록 섬네일 아래 제목(굵게)·서브제목 (모든 언어 공통)
     category: ["brand", "campaign"],
     year: "2026",
     clientLabel: "Brand",
@@ -198,8 +202,8 @@ const PROJECTS = [
     title: { ko: "KAMAKURA Dosan", en: "KAMAKURA Dosan" },
     role: "Head of New Business Dept.",
     scope: {
-      ko: ["Brand Marketing", "Brand Localization", "Pop-up Store"],
-      en: ["Brand Marketing", "Brand Localization", "Pop-up Store"],
+      ko: ["Brand Localization", "Brand Marketing & Promotion", "Menu & Product Development", "VMD", "Store & Pop-up Operations"],
+      en: ["Brand Localization", "Brand Marketing & Promotion", "Menu & Product Development", "VMD", "Store & Pop-up Operations"],
     },
     summary: {
       ko: "전 세계 16개국에 진출해 있는 글로벌 디저트 브랜드 KAMAKURA의 서울 도산점 운영과 브랜드 마케팅을 총괄했습니다.",
@@ -254,30 +258,27 @@ const PROJECTS = [
   },
   {
     slug: "dermalogica",
+    card: { name: "DERMALOGICA", sub: "UNILEVER" }, // 목록 섬네일 아래 제목(굵게)·서브제목 (모든 언어 공통)
     layout: "2",
     category: ["ecommerce"],
     year: "2025",
     client: { ko: "UNILEVER", en: "UNILEVER" },
     title: { ko: "Dermalogica", en: "Dermalogica" },
-    role: "Product detail Page Design",
+    role: "Art Direction & PDP Design",
     scope: {
-      ko: ["Product Page Design", "Photo Art Direction"],
-      en: ["Product Page Design", "Photo Art Direction"],
+      ko: ["Art Direction", "Product Page Design"],
+      en: ["Art Direction", "Product Page Design"],
     },
     summary: {
-      ko: "전문가용 스킨케어 브랜드 더말로지카의 온라인 판매를 위한 광고 비주얼과 제품 상세페이지.",
-      en: "Online ad visuals and product detail pages for the professional skincare brand Dermalogica.",
+      ko: "유니레버 코리아가 국내에 선보인 미국의 전문 스킨케어 브랜드 더말로지카의 제품 상세페이지 디자인 프로젝트입니다. 브랜드 특유의 정제되고 모던한 비주얼을 바탕으로 촬영 콘셉트 기획과 현장 아트디렉션, 상세페이지 디자인을 담당했습니다. 제품별 특성과 브랜드의 전문성이 일관된 시각적 언어로 전달되도록 구성했습니다.",
+      en: "A product detail page design project for Dermalogica, an American professional skincare brand introduced to the Korean market by Unilever Korea. I developed the photography concepts, directed the shoots on set, and designed the product detail pages. The imagery and graphics were coordinated to communicate each product’s distinctive features and the brand’s professional expertise.",
     },
     intro: {
       kicker: "Global Beauty Brand",
       name: "**dermalogica**",
       body: {
-        ko: [
-          "유니레버 코리아가 국내에 선보인 미국의 전문 스킨케어 브랜드, 더말로지카의 제품 상세페이지 디자인 프로젝트입니다. 브랜드 특유의 정제되고 모던한 톤앤매너를 바탕으로 제품 사진의 촬영 연출과 그래픽 디자인을 담당했습니다. 제품의 특성과 브랜드의 전문성이 일관된 이미지로 전달되도록 시각적 완성도를 높였습니다.",
-        ],
-        en: [
-          "I designed product detail pages for Dermalogica, an American professional skincare brand introduced to the Korean market by Unilever Korea. My work included art direction for product photography and graphic design, guided by the brand’s refined, modern aesthetic. I coordinated the imagery and graphics to highlight each product’s key features while consistently conveying the brand’s professional expertise.\nFollowing the launch, the client shared feedback that sales performance had improved.",
-        ],
+        ko: ["유니레버 코리아가 국내에 선보인 미국의 전문 스킨케어 브랜드 더말로지카의 제품 상세페이지 디자인 프로젝트입니다. 브랜드 특유의 정제되고 모던한 비주얼을 바탕으로 촬영 콘셉트 기획과 현장 아트디렉션, 상세페이지 디자인을 담당했습니다. 제품별 특성과 브랜드의 전문성이 일관된 시각적 언어로 전달되도록 구성했습니다."],
+        en: ["A product detail page design project for Dermalogica, an American professional skincare brand introduced to the Korean market by Unilever Korea. I developed the photography concepts, directed the shoots on set, and designed the product detail pages. The imagery and graphics were coordinated to communicate each product’s distinctive features and the brand’s professional expertise."],
       },
     },
     // 썸네일 전용 (목록 화면)
@@ -291,6 +292,7 @@ const PROJECTS = [
   },
   {
     slug: "bhc",
+    card: { name: "BHC", sub: "BHC Group (In-house)" }, // 목록 섬네일 아래 제목(굵게)·서브제목 (모든 언어 공통)
     category: ["brand"],
     year: "2013",
     clientLabel: "Brand", // 정보 표의 CLIENT 대신 BRAND로 표시
@@ -330,21 +332,26 @@ const PROJECTS = [
   },
   {
     slug: "dubgeop-bonbon",
+    card: { name: "TOAD BONBON", sub: "HiteJinro" }, // 목록 섬네일 아래 제목(굵게)·서브제목 (모든 언어 공통)
     category: ["brand", "product", "ecommerce"],
     year: "2023",
     client: { ko: "HiteJinro", en: "HiteJinro" },
-    title: {
-      ko: "Bonbon Chocolate _HiteJinro",
-      en: "Dubgeop Bonbon Chocolate",
-    },
-    role: "Product Planning & Design",
+    title: { ko: "TOAD BONBON Chocolate", en: "TOAD BONBON Chocolate" },
+    role: "Product Branding & Design",
     scope: {
-      ko: ["Product Concept", "Edible Printing", "Package Planning & Design", "Product Detail Page", "Photo Art Direction"],
-      en: ["Product Concept", "Edible Printing", "Package Planning & Design", "Product Detail Page", "Photo Art Direction"],
+      ko: ["Visual Concept Development", "Package Planning & Design", "Art Direction", "Product Page Design"],
+      en: ["Visual Concept Development", "Package Planning & Design", "Art Direction", "Product Page Design"],
     },
     summary: {
-      ko: "하이트진로의 두꺼비 캐릭터를 명화로 패러디하고 식용 프린팅으로 구현한 봉봉 초콜릿. 루브르 박물관을 비튼 '진-로브르'를 컨셉으로 기획했습니다.",
-      en: "Bonbon chocolates printed with famous-painting parodies of HiteJinro's toad character, conceived as 'Jin-louvre', a play on the Louvre.",
+      ko: "하이트진로의 대표 캐릭터인 두꺼비(Toad)를 활용한 봉봉 초콜릿 브랜딩 프로젝트입니다. 루브르 박물관에서 착안한 ‘진로브르(JIN-LOUVRE)’를 콘셉트로, 명화를 재해석한 두꺼비 아트워크의 위트와 캐릭터의 개성을 살렸습니다. 작은 미술관을 경험하는 듯한 즐거움을 전달할 수 있도록 패키지를 기획하고, 촬영 연출부터 상세페이지 디자인까지 일관된 비주얼로 전개했습니다.",
+      en: "A product branding project for bonbon chocolates featuring HiteJinro’s iconic toad mascot. Inspired by the Louvre, the concept of JIN-LOUVRE celebrates the wit and personality of the character through artwork that playfully reinterprets famous paintings. I conceived the packaging to evoke the experience of visiting a miniature art gallery and extended a cohesive visual concept across photography direction and product detail page design.",
+    },
+    intro: {
+      name: "**TOAD BONBON** Chocolate", // 상세 제목: 앞 굵게 / 뒤 보통
+      body: {
+        ko: ["하이트진로의 대표 캐릭터인 두꺼비(Toad)를 활용한 봉봉 초콜릿 브랜딩 프로젝트입니다. 루브르 박물관에서 착안한 ‘진로브르(JIN-LOUVRE)’를 콘셉트로, 명화를 재해석한 두꺼비 아트워크의 위트와 캐릭터의 개성을 살렸습니다. 작은 미술관을 경험하는 듯한 즐거움을 전달할 수 있도록 패키지를 기획하고, 촬영 연출부터 상세페이지 디자인까지 일관된 비주얼로 전개했습니다."],
+        en: ["A product branding project for bonbon chocolates featuring HiteJinro’s iconic toad mascot. Inspired by the Louvre, the concept of JIN-LOUVRE celebrates the wit and personality of the character through artwork that playfully reinterprets famous paintings. I conceived the packaging to evoke the experience of visiting a miniature art gallery and extended a cohesive visual concept across photography direction and product detail page design."],
+      },
     },
     thumbs: ["thumb-web/thumb.jpg"],
     images: ["web/bonbon-left.jpg", "web/bonbon-right.jpg"],
@@ -354,42 +361,45 @@ const PROJECTS = [
   // TODO: 임시 등록 — 내용 채우기
   {
     slug: "sogonsogon",
+    card: { name: "DERMALOGICA × SOGONSOGON", sub: "UNILEVER" }, // 목록 섬네일 아래 제목(굵게)·서브제목 (모든 언어 공통)
     category: ["ecommerce"],
     year: "2025",
     client: { ko: "UNILEVER", en: "UNILEVER" },
     title: { ko: "Dermalogica x sogonsogon", en: "Dermalogica x sogonsogon" },
-    role: "Art & Photo Direction, Product Page Design",
+    role: "Art Direction & PDP Design",
     scope: {
-      ko: ["Art & Photo Direction", "Product Page Design"],
-      en: ["Art & Photo Direction", "Product Page Design"],
+      ko: ["Photo Art Direction", "Product Page Design"],
+      en: ["Photo Art Direction", "Product Page Design"],
     },
     summary: {
-      ko: "글로벌 스킨케어 브랜드 더말로지카와 패브릭 에이전시 소곤소곤의 콜라보레이션 프로젝트로, 촬영 연출과 상품 페이지 디자인을 담당했습니다.",
-      en: "A collaboration between the global skincare brand Dermalogica and the fabric agency sogonsogon, for which I handled photo direction and product page design.",
+      ko: "글로벌 스킨케어 브랜드 더말로지카와 패브릭 에이전시 소곤소곤의 협업 프로젝트입니다. 두 브랜드의 감성을 조화롭게 담아낼 수 있도록 제품 촬영을 연출하고, 촬영 이미지와 그래픽을 활용해 상품 상세페이지를 디자인했습니다.",
+      en: "A collaboration between the global skincare brand Dermalogica and the fabric agency Sogonsogon. I directed the product photography and designed the product detail page, bringing the visual sensibilities of both brands together through cohesive imagery and graphics.",
     },
     thumbs: ["thumb-web/01.jpg", "thumb-web/02.jpg", "thumb-web/03.jpg"],
     images: ["01.jpg", "02.jpg", "03.jpg", "04.mp4"],
   },
   {
     slug: "himiel_promotion",
+    card: { name: "HIMIEL", sub: "HIMIEL" }, // 목록 섬네일 아래 제목(굵게)·서브제목 (모든 언어 공통)
     category: ["ecommerce", "campaign"],
     year: "2021–2022",
     client: { ko: "HIMIEL", en: "HIMIEL" },
     title: { ko: "HIMIEL Seasonal Promotion", en: "HIMIEL Seasonal Promotion" },
     role: "Creative Director",
     scope: {
-      ko: ["Seasonal Package", "Promotion Planning", "Photo Art Direction"],
-      en: ["Seasonal Package", "Promotion Planning", "Photo Art Direction"],
+      ko: ["Seasonal Campaign Planning", "Package Planning & Design", "Photo Art Direction", "Promotional Visual Design", "Production Management"],
+      en: ["Seasonal Campaign Planning", "Package Planning & Design", "Photo Art Direction", "Promotional Visual Design", "Production Management"],
     },
     summary: {
-      ko: "디저트 부티크 하이미엘의 시즌별 프로모션을 기획했습니다. 발렌타인데이와 크리스마스 등 시즌 테마에 맞춘 마카롱 패키지를 개발하고, 프로모션 비주얼 제작부터 컨셉 촬영 연출까지 총괄했습니다.",
-      en: "I planned seasonal promotions for the dessert boutique HIMIEL. I developed macaron packaging themed for occasions such as Valentine's Day and Christmas, and oversaw everything from promotional visuals to concept photography.",
+      ko: "디저트 부티크 하이미엘의 시즌 캠페인을 기획하고 비주얼 전반을 총괄했습니다. 밸런타인데이와 크리스마스 등 시즌별 콘셉트를 바탕으로 마카롱 패키지의 기획과 디자인, 제작을 진행했습니다. 프로모션 이미지와 촬영 연출까지 하나의 콘셉트로 전개하여 시즌마다 차별화된 브랜드 경험을 제안했습니다.",
+      en: "I led the seasonal campaigns for HIMIEL, a dessert boutique, overseeing their creative concepts and visual direction. I planned, designed, and managed the production of macaron packaging for occasions such as Valentine’s Day and Christmas. Each seasonal concept was extended across promotional imagery and photography to create a distinctive brand experience.",
     },
     thumbs: ["thumb-web/02.jpg"], // 목록 썸네일
     images: ["01.jpg", "02.jpg", "03.jpg", "04.jpg", "web/05.jpg", "web/06.jpg", "07.jpg", "web/08.jpg"], // 번호 순서. 05·06·08은 web/ 축소본, no.jpg는 사용 안 함
   },
   {
     slug: "himiel",
+    card: { name: "HIMIEL", sub: "HIMIEL" }, // 목록 섬네일 아래 제목(굵게)·서브제목 (모든 언어 공통)
     category: ["brand", "product"],
     year: "2021–2022",
     client: { ko: "HIMIEL", en: "HIMIEL" },
@@ -420,24 +430,34 @@ const PROJECTS = [
   },
   {
     slug: "dove",
+    card: { name: "DOVE & POND’S", sub: "UNILEVER" }, // 목록 섬네일 아래 제목(굵게)·서브제목 (모든 언어 공통)
     category: ["campaign"],
     year: "2025",
     client: { ko: "UNILEVER", en: "UNILEVER" },
     title: { ko: "Dove Promotion Visuals", en: "Dove Promotion Visuals" },
-    role: "Art & Photo Direction",
+    role: "Art Direction",
     scope: {
-      ko: ["Visual Concept Development", "Product Styling", "Promotion Visual Design"],
-      en: ["Visual Concept Development", "Product Styling", "Promotion Visual Design"],
+      ko: ["Art Direction", "Product Styling & Photography"],
+      en: ["Art Direction", "Product Styling & Photography"],
     },
     summary: {
-      ko: "유니레버의 대표 퍼스널 케어 브랜드 도브의 데오드란트와 바디 스크럽을 위한 온라인 프로모션 비주얼 기획 및 촬영 연출을 진행하였습니다.",
-      en: "Developed online promotional visuals and directed photography for deodorant and body scrub products from Dove, one of Unilever’s leading personal care brands.",
+      ko: "유니레버의 퍼스널 케어 브랜드 도브(DOVE)와 폰즈(POND’S)의 제품 촬영 프로젝트입니다. 각 브랜드의 이미지와 제품 특성에 맞춰 비주얼 콘셉트를 설정하고, 제품 스타일링과 촬영 연출을 진행했습니다. 제품의 매력과 브랜드의 개성이 전달되는 프로모션 이미지를 구현했습니다.",
+      en: "Product photography projects for Unilever’s personal care brands Dove and Pond’s. I developed visual concepts tailored to each brand and its products, directing the styling and photography to create promotional imagery that reflects their distinct identities.",
     },
     thumbs: ["thumb-web/01.jpg", "thumb-web/03.jpg", "thumb-web/02.jpg"],
-    images: ["01.jpg", "02.jpg", "03.jpg", "04.jpg"],
+    images: ["01.jpg", "02.jpg", "03.jpg", "web/04-1.jpg", "web/05-1.jpg", "04.jpg", "web/05.jpg", "web/06.jpg"],
+    rows: [
+      "01.jpg",
+      "02.jpg",
+      { cols: ["03.jpg", "web/04-1.jpg", "web/05-1.jpg"] }, // 바디 스크럽 석류·라벤더·슈가 가로 나열
+      "04.jpg",
+      "web/05.jpg", // 폰즈
+      "web/06.jpg", // 폰즈
+    ],
   },
   {
     slug: "jamboree",
+    card: { name: "WORLD SCOUT JAMBOREE", sub: "25th World Scout Jamboree Organizing Committee" }, // 목록 섬네일 아래 제목(굵게)·서브제목 (모든 언어 공통)
     category: ["exhibition"],
     year: "2023",
     client: {
@@ -448,24 +468,20 @@ const PROJECTS = [
       ko: "새만금 세계스카우트잼버리 사이니지",
       en: "World Scout Jamboree Signage",
     },
-    role: "Signage Planning & Design",
+    role: "Graphic Designer",
     scope: {
-      ko: ["Signage Planning & Design"],
-      en: ["Signage Planning & Design"],
+      ko: ["Signage Design Guidebook"],
+      en: ["Signage Design Guidebook"],
     },
     summary: {
-      ko: "행사 전반의 사인 체계를 계획하고 무대, 입구, 안내 사인과 현장 소품까지 디자인했습니다.",
-      en: "Planned the event's full sign system and designed the stage, entrance, wayfinding and on-site props.",
+      ko: "2023년 새만금에서 개최된 제25회 세계스카우트잼버리의 사이니지 디자인 가이드북을 제작했습니다. 새만금의 자연경관과 캠핑 요소를 바탕으로 그래픽 표현과 색상, 서체, 레이아웃의 적용 기준을 정리하여 일관된 안내 체계를 구현할 수 있도록 디자인 가이드를 구성했습니다.",
+      en: "I designed the signage guidebook for the 25th World Scout Jamboree, held in Saemangeum in 2023. Drawing inspiration from the local landscape and camping imagery, the guidebook established standards for graphics, color, typography, and layout to support a consistent signage system.",
     },
     intro: {
       name: "**Signage Design Guide**",
       body: {
-        ko: [
-          "2023년 새만금에서 열린 제25회 세계스카우트잼버리의 사이니지 디자인 가이드를 제작했습니다. 새만금의 자연경관과 캠핑 요소를 그래픽 모티프로 활용하고, 색상·서체·레이아웃의 적용 기준을 정리했습니다. 다양한 국가의 참가자들이 안내 정보를 쉽게 파악할 수 있도록 일관된 시각 체계를 구축했습니다.",
-        ],
-        en: [
-          "I developed the signage design guidelines for the 25th World Scout Jamboree, held in Saemangeum in 2023. Drawing on the region’s natural landscape and camping imagery, I created graphic motifs and defined standards for color, typography, and layout. The guidelines established a consistent visual system to help participants from around the world easily understand signage and wayfinding information.",
-        ],
+        ko: ["2023년 새만금에서 개최된 제25회 세계스카우트잼버리의 사이니지 디자인 가이드북을 제작했습니다. 새만금의 자연경관과 캠핑 요소를 바탕으로 그래픽 표현과 색상, 서체, 레이아웃의 적용 기준을 정리하여 일관된 안내 체계를 구현할 수 있도록 디자인 가이드를 구성했습니다."],
+        en: ["I designed the signage guidebook for the 25th World Scout Jamboree, held in Saemangeum in 2023. Drawing inspiration from the local landscape and camping imagery, the guidebook established standards for graphics, color, typography, and layout to support a consistent signage system."],
       },
     },
     thumbs: ["thumb-web/thmb03.jpg"], // 목록 썸네일
@@ -513,14 +529,15 @@ const PROJECTS = [
   },
   {
     slug: "nexis-design-group",
+    card: { name: "klant", sub: "Nexis Design Group" }, // 목록 섬네일 아래 제목(굵게)·서브제목 (모든 언어 공통)
     category: [],
     year: "2026",
     client: { ko: "Nexis design group", en: "Nexis design group" },
     title: { ko: "klant", en: "klant" },
     role: "Art Director & Designer",
     scope: {
-      ko: ["Editorial Design"],
-      en: ["Editorial Design"],
+      ko: ["Catalog Planning & Design", "Production Management"],
+      en: ["Catalog Planning & Design", "Production Management"],
     },
     summary: {
       ko: "해외 하이엔드 가구 브랜드를 선보이는 넥시스디자인그룹의 klant 카탈로그 기획·편집 디자인·제작.",
@@ -545,26 +562,23 @@ const PROJECTS = [
   },
   {
     slug: "healthyjelly",
+    card: { name: "Healthy Jelly Series", sub: "BLESSING LAB+" }, // 목록 섬네일 아래 제목(굵게)·서브제목 (모든 언어 공통)
     category: ["ecommerce"],
     year: "2024",
     client: { ko: "BLESSING LAB+", en: "BLESSING LAB+" },
     title: { ko: "Blessing Lab+ Healthy Jelly", en: "Blessing Lab+ Healthy Jelly" },
-    role: "Product Page Design",
+    role: "Content Planning & Design",
     scope: {
-      ko: ["Content Planning & Copywriting", "Product Page Design", "Character Design", "Photo Art Direction"],
-      en: ["Content Planning & Copywriting", "Product Page Design", "Character Design", "Photo Art Direction"],
+      ko: ["Content Planning & Copywriting", "Photo Art Direction", "Product Page Design"],
+      en: ["Content Planning & Copywriting", "Photo Art Direction", "Product Page Design"],
     },
     // ▼ 소개 문구는 초안입니다 — 직접 수정해 주세요
     intro: {
       kicker: "Inner Beauty Brand",
       name: "**BLESSING LAB+** Healthy Jelly",
       body: {
-        ko: [
-          "이너뷰티 브랜드 블레싱랩플러스의 헬시젤리 3종(히알겐젤리·이뮨부스터 알로에젤리·파미에 락토바이오 미) 상세페이지를 기획하고 디자인했습니다. 제품마다 고유한 컬러로 효능을 구분하면서도, 하나의 브랜드 시리즈로 읽히도록 레이아웃과 정보 구조를 통일했습니다.",
-        ],
-        en: [
-          "I planned and designed the product detail pages for Blessing Lab+'s Healthy Jelly line: Hyalgen Jelly, Immun-Booster Aloe Jelly and Famille Lacto-Biome. Each product carries its own color to signal its benefit, while a shared layout and information structure keeps the three reading as one brand series.",
-        ],
+        ko: ["이너뷰티 브랜드 블레싱랩플러스의 헬시젤리 3종을 위한 콘텐츠 기획 및 디자인 프로젝트입니다. 제품별 특성에 맞춰 콘텐츠 구성과 카피라이팅, 촬영 연출, 상세페이지 디자인을 진행했습니다. 각 제품의 특징을 컬러로 구분하면서도 정보 구조와 레이아웃을 통일하여 하나의 브랜드 시리즈로서 일관성을 유지했습니다."],
+        en: ["An e-commerce content project for three products in Blessing Lab+’s Healthy Jelly collection. I handled content planning, copywriting, photography direction, and product detail page design. Distinct color palettes differentiated the products, while a consistent information structure and layout brought them together as a cohesive brand collection."],
       },
     },
     // 썸네일 전용 (목록 화면)
@@ -619,15 +633,16 @@ const PROJECTS = [
   // TODO: 임시 등록 — 내용 채우기
   {
     slug: "aearo",
+    card: { name: "AEARO : FACIALLY OIL", sub: "The EL group" }, // 목록 섬네일 아래 제목(굵게)·서브제목 (모든 언어 공통)
     layout: "2",
     category: ["ecommerce"],
     year: "2024",
     client: { ko: "The El group", en: "The El group" },
     title: { ko: "Aearo", en: "Aearo" },
-    role: "Planning & Design Lead",
+    role: "Content Planning & Design",
     scope: {
-      ko: ["Content Planning & Copywriting", "Product Page Design", "Character Design", "Photo Art Direction"],
-      en: ["Content Planning & Copywriting", "Product Page Design", "Character Design", "Photo Art Direction"],
+      ko: ["Content Planning & Copywriting", "Product Page Design"],
+      en: ["Content Planning & Copywriting", "Product Page Design"],
     },
     summary: {
       ko: "아로마테라피를 기반으로 데일리 리추얼을 제안하는 K-웰니스 라이프스타일 브랜드의 페이셜 오일 상세페이지.",
@@ -652,6 +667,7 @@ const PROJECTS = [
   },
   {
     slug: "mozart-10th",
+    card: { name: "Musical Mozart! 10th Anniversary", sub: "EMK Musical Company" }, // 목록 섬네일 아래 제목(굵게)·서브제목 (모든 언어 공통)
     category: ["product", "ecommerce"],
     year: "2020",
     client: { ko: "EMK Musical Company", en: "EMK Musical Company" },
@@ -659,20 +675,10 @@ const PROJECTS = [
       ko: "뮤지컬 모차르트 10주년 굿즈",
       en: "Musical Mozart! 10th Anniversary Goods",
     },
-    role: "Product Planning & Design",
+    role: "Merchandise Development",
     scope: {
-      ko: [
-        "Product Planning",
-        "AR Photo Card",
-        "Package Planning & Design",
-        "Product Detail Page",
-      ],
-      en: [
-        "Product Planning",
-        "AR Photo Card",
-        "Package Planning & Design",
-        "Product Detail Page",
-      ],
+      ko: ["Product & Package Design", "AR Content Planning", "PDP Design", "Production Management"],
+      en: ["Product & Package Design", "AR Content Planning", "PDP Design", "Production Management"],
     },
     summary: {
       ko: "뮤지컬 모차르트의 10주년 기념 굿즈 프로젝트로, CJ ENM과 네오위즈가 공동 개발한 '모잉'과 협업하여 증강현실(AR)을 적용한 포토카드 & 티켓 세트의 기획과 디자인, 제작을 진행했습니다.",
@@ -683,26 +689,23 @@ const PROJECTS = [
   },
   {
     slug: "snack",
+    card: { name: "CHOCO-RICE SNACK", sub: "BLESSING LAB+" }, // 목록 섬네일 아래 제목(굵게)·서브제목 (모든 언어 공통)
     category: ["ecommerce"],
     year: "",
     client: { ko: "BLESSING LAB+", en: "BLESSING LAB+" },
     title: { ko: "Chocolate Rice Snack", en: "Chocolate Rice Snack" },
-    role: "Planning & Design Lead",
+    role: "Content Planning & Design",
     scope: {
-      ko: ["Content Planning & Copywriting", "Product Page Design", "Character Design", "Photo Art Direction"],
-      en: ["Content Planning & Copywriting", "Product Page Design", "Character Design", "Photo Art Direction"],
+      ko: ["Content Planning & Copywriting", "Character Design", "Photo Art Direction", "Product Page Design"],
+      en: ["Content Planning & Copywriting", "Character Design", "Photo Art Direction", "Product Page Design"],
     },
     // ▼ 소개 문구·연도는 초안입니다 — 직접 수정해 주세요
     intro: {
       kicker: "Healthy Snack",
       name: "**CHOCO RICE** Snack",
       body: {
-        ko: [
-          "도담쌀과 식물성 단백질로 만든 저칼로리 영양 간식, 쇼콜라이스 스낵의 상세페이지를 기획하고 디자인했습니다. '착한 탄·단·당'을 핵심 메시지로 원료와 영양 정보를 정리하고, 혈당·인슐린 비교 그래프를 움직이는 차트로 구성해 기능성을 직관적으로 전달했습니다.",
-        ],
-        en: [
-          "I planned and designed the product detail page for Choco Rice Snack, a low-calorie nutritious snack made with Dodam rice and plant protein. Built around the message of 'good carbs, protein and sugar', the page organizes ingredient and nutrition information, and animated blood-sugar and insulin charts make the functional benefits easy to grasp.",
-        ],
+        ko: ["도담쌀과 식물성 단백질을 활용한 쇼콜라이스 스낵의 콘텐츠 기획 및 디자인 프로젝트입니다. ‘착한 탄·단·당’을 핵심 메시지로 카피라이팅과 정보 구조를 설계하고, 캐릭터 디자인과 제품 촬영 연출을 진행했습니다. 원료와 영양 정보, 비교 데이터를 그래픽과 모션 차트로 시각화하여 제품의 특징을 직관적으로 전달할 수 있도록 상세페이지를 구성했습니다."],
+        en: ["An e-commerce content project for Choco-Rice Snack, made with Dodam rice and plant protein. Centered on the message of balanced carbohydrates, protein, and sugar, I developed the content structure and copy, designed characters, and directed product photography. Ingredient information, nutritional details, and comparative data were presented through graphics and animated charts to make the product’s features easy to understand."],
       },
     },
     // 썸네일 전용 (목록 화면)
@@ -721,29 +724,26 @@ const PROJECTS = [
   },
   {
     slug: "seed-green",
+    card: { name: "SEEDGREEN", sub: "Hwadam Forest" }, // 목록 섬네일 아래 제목(굵게)·서브제목 (모든 언어 공통)
     category: ["product"],
     year: "2023",
     client: { ko: "Hwadam Forest, Konjiam Resort", en: "Hwadam Forest, Konjiam Resort" },
-    title: {
-      ko: "SEED GREEN (in Hwadam Forest)",
-      en: "Cafe Seed Green Products",
-    },
+    title: { ko: "SEEDGREEN Cookie Collection", en: "SEEDGREEN Cookie Collection" },
     role: "Product Planning & Design",
     scope: {
-      ko: [
-        "Product Planning & Design",
-        "Cookie Shape Design",
-        "Package Planning & Design",
-      ],
-      en: [
-        "Product Planning & Design",
-        "Cookie Shape Design",
-        "Package Planning & Design",
-      ],
+      ko: ["Product Concept & Planning", "Cookie Shape Design", "Package Planning & Design"],
+      en: ["Product Concept & Planning", "Cookie Shape Design", "Package Planning & Design"],
     },
     summary: {
-      ko: "화담숲을 대표하는 아기단풍과 숲의 꽃·동물을 테마로 개발한 버터쿠키와 틴 케이스 패키지.",
-      en: "Butter cookies and tin packaging themed on Hwadam Forest's signature baby maple leaves and its flowers and animals.",
+      ko: "화담숲 내 카페 씨드그린(SEEDGREEN)의 상품 기획 및 디자인 프로젝트입니다. 화담숲을 상징하는 아기단풍과 숲의 꽃, 동물을 모티브로 버터쿠키의 형태와 틴 케이스 패키지를 디자인했습니다. 화담숲에서의 경험을 일상에서도 간직할 수 있는 기념 상품으로 기획했습니다.",
+      en: "I planned and designed a cookie collection for SEEDGREEN, a café in Hwadam Forest. Inspired by the forest’s signature maple leaves, flowers, and wildlife, I designed the butter cookie shapes and tin packaging. The collection was conceived as a souvenir that extends the experience of Hwadam Forest into everyday life.",
+    },
+    intro: {
+      name: "**SEEDGREEN** Cookie Collection",
+      body: {
+        ko: ["화담숲 내 카페 씨드그린(SEEDGREEN)의 상품 기획 및 디자인 프로젝트입니다. 화담숲을 상징하는 아기단풍과 숲의 꽃, 동물을 모티브로 버터쿠키의 형태와 틴 케이스 패키지를 디자인했습니다. 화담숲에서의 경험을 일상에서도 간직할 수 있는 기념 상품으로 기획했습니다."],
+        en: ["I planned and designed a cookie collection for SEEDGREEN, a café in Hwadam Forest. Inspired by the forest’s signature maple leaves, flowers, and wildlife, I designed the butter cookie shapes and tin packaging. The collection was conceived as a souvenir that extends the experience of Hwadam Forest into everyday life."],
+      },
     },
     thumbs: ["thumb-web/01.jpg", "thumb-web/02.jpg"],
     images: ["web/01.jpg", "web/02.jpg", "web/03.jpg", "web/04.jpg", "web/05.jpg", "web/06.jpg", "web/07.jpg"],
@@ -755,6 +755,7 @@ const PROJECTS = [
   },
   {
     slug: "gicb-2015",
+    card: { name: "GICB 2015 Exhibition", sub: "Gyeonggi International Ceramic Biennale" }, // 목록 섬네일 아래 제목(굵게)·서브제목 (모든 언어 공통)
     category: ["exhibition"],
     year: "2015",
     client: {
@@ -813,26 +814,19 @@ const PROJECTS = [
   },
   {
     slug: "verivery",
+    card: { name: "VERIVERY", sub: "Jellyfish Entertainment" }, // 목록 섬네일 아래 제목(굵게)·서브제목 (모든 언어 공통)
     category: ["product", "ecommerce"],
     year: "2020",
     client: { ko: "Jellyfish Entertainment", en: "Jellyfish Entertainment" },
     title: { ko: "베리베리 팬미팅 굿즈", en: "VERIVERY Fan Meeting Goods" },
-    role: "Product Planning & Design",
+    role: "Merchandise Development",
     scope: {
-      ko: [
-        "Product Planning",
-        "Package Planning & Design",
-        "Product Detail Page",
-      ],
-      en: [
-        "Product Planning",
-        "Package Planning & Design",
-        "Product Detail Page",
-      ],
+      ko: ["Product & Package Design", "PDP Design"],
+      en: ["Product & Package Design", "PDP Design"],
     },
     summary: {
-      ko: "아이돌 그룹 베리베리의 첫 온라인 팬미팅 공식 굿즈 개발과 판매 페이지 디자인.",
-      en: "Official goods and sales pages for the idol group VERIVERY's first online fan meeting.",
+      ko: "아이돌 그룹 베리베리(VERIVERY)의 첫 온라인 팬미팅을 위한 공식 굿즈 프로젝트입니다. 팬미팅을 기념하고 팬들이 소장할 수 있는 상품의 구성과 디자인, 패키지 기획을 담당했습니다. 상품의 콘셉트가 구매 과정에서도 일관되게 전달되도록 판매 상세페이지까지 디자인했습니다.",
+      en: "An official merchandise project for VERIVERY’s first online fan meeting. I planned and designed the commemorative merchandise and packaging, extending the visual concept to the product detail pages to maintain a cohesive experience across the collection and its online presentation.",
     },
     thumbs: ["thumb-web/01.jpg", "thumb-web/02.jpg"],
     images: ["01-1.jpg", "02.jpg"], // 썸네일 01.jpg는 상세에서 제외

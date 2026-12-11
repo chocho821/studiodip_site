@@ -201,8 +201,11 @@
     return `
       <a class="card" href="#p-${p.slug}">
         <div class="thumb" role="img" aria-label="${esc(tx(p.title))}">${media}${ix}</div>
-        <h2 class="card-title">${esc(tx(p.title))}</h2>
-        <div class="card-meta"><span>${esc(tx(p.client))}</span></div>
+        ${p.card
+          ? `<h2 class="card-title"><strong>${esc(p.card.name)}</strong>${p.card.type ? ` <span class="card-type">${esc(p.card.type)}</span>` : ""}</h2>
+        <div class="card-meta"><span>${esc(p.card.sub)}</span></div>`
+          : `<h2 class="card-title">${esc(tx(p.title))}</h2>
+        <div class="card-meta"><span>${esc(tx(p.client))}</span></div>`}
 
         </a>`;
   }
@@ -354,7 +357,7 @@
     return `
         <div class="intro-split">
           <div class="intro-title">
-            ${content.kicker ? `<p class="intro-kicker">${esc(tx(content.kicker))}</p>` : ""}
+            ${SITE.showKicker && content.kicker ? `<p class="intro-kicker">${esc(tx(content.kicker))}</p>` : ""} <!-- 제목 위 작은 글씨: 2026-12-11 전체 숨김 (SITE.showKicker: true로 다시 표시) -->
             <h1 class="intro-name">${nameHTML(content.name)}</h1>
           </div>
           ${bodyKo || bodyEn ? `<div class="intro-body">

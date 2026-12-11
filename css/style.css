@@ -276,6 +276,8 @@ button {
   line-height: 1.35;
   margin: 0;
 }
+.card-title strong { font-weight: 700; }
+.card-title .card-type { font-weight: 400; } /* 제목 뒤 작업 종류는 보통 굵기 */
 .card-meta {
   margin-top: -8px;
   display: flex;
